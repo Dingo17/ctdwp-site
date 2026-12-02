@@ -88,7 +88,7 @@ TON 60 - 8 ENG - HBF Park, Perth
 NZL 6 - 24 AUS - Eden Park, Auckland
 
 Round 3:
-AUS V ENG - CommBank Stadium, Sydney - Friday 8:10pm
+AUS 60 - 18 ENG - CommBank Stadium, Sydney
 NZL V TON - Go Media Stadium, Auckland - Saturday 4:05pm
 
 Final:

@@ -14,6 +14,59 @@
    ========================================================= */
 window.MATCH_STATS = {
 
+"intl-13-2-0": `
+Player of the Match: AUS Fletcher Sharpe
+Team Stats:
+Tries 10 - 3
+Goals 10 - 3
+Field Goals 0 - 0
+Possession 62% - 38%
+Completions 12/17 - 6/12
+Errors 6 - 7
+Penalties Conceded 1 - 1
+Tackles 34 - 54
+Missed Tackles 1 - 2
+Line Breaks 29 - 13
+
+AUS:
+1  | FB  | Reece Walsh             | 55  | 80 7 54 7 3 0 0 0 0 0 0 0 0 0 0 0 0
+2  | W   | Xavier Savage           | 102 | 80 5 111 4 1 1 0 3 0 0 0 0 0 2 0 0 0
+3  | FB  | Tom Trbojevic           | 98  | 80 7 107 3 2 0 0 3 0 0 1 1 0 1 0 0 0
+4  | FB  | Latrell Mitchell        | 57  | 80 3 21 4 1 0 0 1 0 0 0 0 0 0 0 0 0
+5  | C   | Jack Bostock            | 57  | 80 3 31 1 1 0 0 2 0 0 0 0 0 0 0 0 0
+6  | 5/8 | Fletcher Sharpe         | 177 | 80 15 277 12 2 0 0 4 1 52 2 0 0 3 0 0 0
+7  | HB  | Nathan Cleary           | 91  | 80 13 97 13 4 0 0 3 0 0 1 2 0 1 10 0 0
+8  | L   | Patrick Carrigan        | 46  | 56 5 31 3 0 0 0 0 0 0 0 1 0 0 0 0 0
+9  | HK  | Harry Grant             | 137 | 80 16 183 23 4 0 0 3 0 0 2 0 1 2 0 0 0
+10 | L   | Cameron Murray          | 63  | 56 5 44 2 6 0 0 1 0 0 0 0 0 0 0 0 0
+11 | SR  | Dylan Lucas             | 115 | 80 9 144 7 1 0 0 5 0 0 2 0 0 1 0 0 0
+12 | SR  | Hudson Young            | 77  | 80 7 74 6 3 0 0 3 0 0 0 0 0 0 0 0 0
+13 | L   | Isaah Yeo               | 59  | 74 8 32 8 4 0 0 1 0 0 0 0 0 0 0 0 0
+14 | SR  | Liam Martin             | 42  | 30 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0
+15 | PR  | Reuben Cotter           | 42  | 24 3 32 1 2 0 0 0 0 0 0 0 0 0 0 0 0
+16 | 5/8 | Ethan Strange           | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | Lindsay Collins         | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+ENG:
+1  | FB  | AJ Brimson              | 17  | 80 2 26 2 3 1 0 0 0 0 0 0 0 0 0 0 0
+2  | C   | Zach Eckersley          | 16  | 80 3 18 1 0 0 0 1 0 0 0 0 0 0 0 0 0
+3  | C   | Herbie Farnworth        | 33  | 80 4 32 5 2 0 0 2 0 0 0 0 0 0 0 0 0
+4  | 5/8 | Hugo Savala             | 29  | 80 2 56 1 2 0 0 1 0 0 0 0 0 0 3 0 0
+5  | W   | Dominic Young           | 21  | 80 1 4 1 3 0 0 0 0 0 0 0 0 0 0 0 0
+6  | HB  | George Williams         | 62  | 80 8 101 5 1 0 0 2 1 42 0 0 0 1 0 0 0
+7  | HB  | Jamie Humphreys         | 30  | 80 5 67 5 3 0 0 2 0 0 0 1 0 0 0 0 0
+8  | PR  | Max King                | 23  | 59 3 34 1 5 0 0 1 0 0 0 0 0 0 0 0 0
+9  | HK  | Brad O'Neill            | 49  | 80 9 23 23 8 0 0 0 0 0 1 1 1 0 0 0 0
+10 | PR  | Luke Thompson           | 19  | 46 5 19 4 6 1 0 0 0 0 0 1 0 0 0 0 0
+11 | SR  | Kai Pearce-Paul         | 33  | 80 5 46 2 5 0 0 1 0 0 0 0 0 0 0 0 0
+12 | SR  | Junior Nsemba           | 44  | 80 5 54 4 6 0 0 2 0 0 1 2 0 0 0 0 0
+13 | L   | Victor Radley           | 32  | 67 5 25 2 9 0 0 0 0 0 0 0 0 0 0 0 0
+14 | L   | Morgan Smithies         | 16  | 35 5 40 3 1 0 0 0 0 0 0 0 0 0 0 0 0
+15 | SR  | Matty Nicholson         | 54  | 34 3 59 1 2 0 0 1 0 0 0 0 0 2 0 0 0
+16 | HB  | Harry Smith             | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | Ethan Havard            | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+`,
+
 "intl-13-1-3": `
 Player of the Match: SAM Stephen Crichton
 Team Stats:

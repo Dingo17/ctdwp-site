@@ -17,6 +17,8 @@ window.NEWS_DATA = [
 /* Match reports (only for games with a cover image): give the match id
    (from its match centre link) and the image. The headline, summary and
    story are written automatically from the result and the match stats. */
+{ id:"report-aus-eng-s13-r3", tag:"International", date:"2026-12-02", report:"intl-13-2-0",
+  image:"img/news/aus-eng-s13-r3.webp", imagePos:"center 30%" },
 { id:"report-png-sam-s13-r2", tag:"International", date:"2026-11-21", report:"intl-13-1-3",
   title:"Samoa storm back from 16-0 down as controversial call breaks PNG hearts",
   summary:"The Kumuls led 16-0 after half an hour in Port Moresby, but a missed short kick-off ruling late in the game helped Toa Samoa to a 30-22 win.",
