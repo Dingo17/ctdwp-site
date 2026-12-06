@@ -105,10 +105,10 @@ PNG 22 - 30 SAM - Santos National Football Stadium, Port Moresby
 
 Round 3:
 SAM 6 - 13 FIJ - Santos National Football Stadium, Port Moresby
-PNG V COK - Santos National Football Stadium, Port Moresby - Sunday 4:05pm
+PNG 34 - 10 COK - Santos National Football Stadium, Port Moresby
 
 Final:
-TBC V TBC - Allianz Stadium, Sydney - Sunday 5:00pm
+SAM V FIJ - Allianz Stadium, Sydney - Sunday 5:00pm
 `
 
 };

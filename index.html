@@ -1681,6 +1681,8 @@ function intlClinch(s, group, upto){
   const left=[]; reg.forEach(ri=>gs.rounds[ri].matches.forEach(m=>{ if(ri>upto||!played(m)) left.push(m); }));
   const teams=Object.keys(base), spots=INTL_FINAL_SPOTS, out={};
   if(!teams.length) return out;
+  // group finished: the ladder order (points, then for and against) decides it
+  if(!left.length){ const res={}; computeLadder(gs,upto).forEach((r,i)=>res[r.code]=i<spots?"Q":"E"); return res; }
   teams.forEach(c=>out[c]={inAll:true,outAll:true});
   const n=left.length; if(n>8) return {};
   for(let k=0;k<Math.pow(3,n);k++){

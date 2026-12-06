@@ -14,6 +14,59 @@
    ========================================================= */
 window.MATCH_STATS = {
 
+"intl-13-2-3": `
+Player of the Match: PNG Alex Johnston
+Team Stats:
+Tries 6 - 2
+Goals 5 - 1
+Field Goals 0 - 0
+Possession 66% - 34%
+Completions 9/15 - 4/11
+Errors 6 - 8
+Penalties Conceded 0 - 1
+Tackles 34 - 73
+Missed Tackles 2 - 3
+Line Breaks 19 - 20
+
+PNG:
+1  | FB  | Morea Morea             | 60  | 80 7 40 7 6 1 0 0 0 0 0 0 0 0 0 0 0
+2  | W   | Xavier Coates           | 101 | 80 7 112 1 0 0 0 3 0 0 0 0 0 2 0 0 0
+3  | W   | Alex Johnston           | 120 | 80 8 123 11 1 0 0 3 0 0 2 0 0 2 0 0 0
+4  | C   | Zac Laybutt             | 70  | 80 6 65 6 3 0 0 2 0 0 1 0 0 0 0 0 0
+5  | W   | Robert Derby            | 61  | 80 2 10 2 2 1 0 0 0 0 0 0 0 1 0 0 0
+6  | HB  | Kyle Laybutt            | 67  | 80 12 40 11 1 0 0 1 2 70 0 1 0 0 0 0 0
+7  | 5/8 | Lachlan Lam             | 51  | 80 8 41 10 3 0 0 1 0 0 0 2 0 0 0 0 0
+8  | PR  | Valentine Richard       | 71  | 64 10 139 6 1 0 0 5 0 0 1 1 0 0 0 0 0
+9  | HK  | Edwin Ipape             | 82  | 80 15 66 37 5 0 0 0 0 0 0 0 0 0 0 0 0
+10 | SR  | Luca Moretti            | 54  | 65 9 55 7 2 0 0 1 0 0 0 0 0 0 0 0 0
+11 | SR  | Rhyse Martin            | 101 | 80 15 85 12 3 0 0 1 0 0 2 1 0 1 5 0 0
+12 | SR  | Nixon Putt              | 57  | 80 7 10 5 2 0 0 1 0 0 0 0 0 0 0 0 0
+13 | HK  | Liam Horne              | 61  | 70 10 49 10 6 0 0 0 0 0 0 1 0 0 0 0 0
+14 | L   | Jack de Belin           | 36  | 24 4 11 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+15 | PR  | Epel Kapinias           | 48  | 15 2 22 1 3 0 0 1 0 0 0 0 0 0 0 0 0
+16 | HB  | Bailey Biondi-Odo       | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | Sylvester Namo          | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+COK:
+1  | FB  | Esom Ioka               | 11  | 80 2 10 3 6 1 0 0 0 0 0 1 0 0 0 0 0
+2  | W   | Paul Ulberg             | 75  | 80 5 64 2 3 0 0 3 0 0 0 0 0 2 0 0 0
+3  | C   | Valentine Holmes        | 62  | 80 7 128 5 5 0 0 5 0 0 1 0 0 0 1 0 0
+4  | C   | KL Iro                  | 38  | 80 4 57 1 5 0 0 2 0 0 0 0 0 0 0 0 0
+5  | C   | Reubenn Rennie          | 31  | 80 2 31 2 2 0 0 2 0 0 0 1 0 0 0 0 0
+6  | C   | Brad Takairangi         | 27  | 80 6 31 7 4 1 0 2 0 0 1 1 0 0 0 0 0
+7  | C   | Esan Marsters           | 21  | 80 3 13 3 7 1 0 1 0 0 0 1 1 0 0 0 0
+8  | PR  | Davvy Moale             | 30  | 62 4 28 2 3 0 0 2 0 0 0 0 0 0 0 0 0
+9  | HK  | Rua Ngatikaura          | 49  | 80 9 44 16 9 0 0 0 1 4 0 0 0 0 0 0 0
+10 | PR  | Makahesi Makatoa        | 30  | 62 2 27 1 10 0 0 1 0 0 0 1 0 0 0 0 0
+11 | SR  | Brendan Piakura         | 24  | 80 8 63 5 2 0 0 2 0 0 0 1 0 0 0 0 0
+12 | SR  | Marata Niukore          | 26  | 80 2 10 3 7 0 0 0 0 0 0 1 0 0 0 0 0
+13 | L   | Mason Teague            | 28  | 66 3 15 1 9 0 0 0 0 0 0 0 0 0 0 0 0
+14 | PR  | Rhys Dakin              | 8   | 33 3 18 2 1 0 0 0 0 0 0 0 0 0 0 0 0
+15 | SR  | Amare Milford           | 9   | 19 1 14 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+16 | C   | Delahia Wigmore         | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | K-Ci Newton-Whare       | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+`,
+
 "intl-13-2-2": `
 Player of the Match: FIJ Semi Valemei
 Team Stats:
