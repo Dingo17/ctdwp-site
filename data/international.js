@@ -104,7 +104,7 @@ FIJ 32 - 10 COK - HFC Bank Stadium, Suva
 PNG 22 - 30 SAM - Santos National Football Stadium, Port Moresby
 
 Round 3:
-SAM V FIJ - Santos National Football Stadium, Port Moresby - Sunday 2:00pm
+SAM 6 - 13 FIJ - Santos National Football Stadium, Port Moresby
 PNG V COK - Santos National Football Stadium, Port Moresby - Sunday 4:05pm
 
 Final:
