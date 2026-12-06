@@ -17,6 +17,24 @@ window.NEWS_DATA = [
 /* Match reports (only for games with a cover image): give the match id
    (from its match centre link) and the image. The headline, summary and
    story are written automatically from the result and the match stats. */
+{ id:"s14-magic-round-fixtures", tag:"Draw", date:"2026-12-06",
+  title:"Season 14 Magic Round fixtures revealed: Dragons and Broncos to open Suncorp spectacular",
+  summary:"All nine games of Round 9 have been locked in at Suncorp Stadium, with every club, including the returning Bears, heading to Brisbane.",
+  image:"img/news/s14-magic-round.webp", poster:true, imagePos:"center 30%",
+  body:[
+  "The first official piece of the Season 14 draw is out. Magic Round returns to Suncorp Stadium in **Round 9**, and for the first time all 18 clubs will make the trip to Brisbane, with the Bears' return giving the weekend a ninth game.",
+  "## Thursday",
+  "The Dragons and the Broncos kick things off on Thursday night at 7:50pm. Opening the weekend against the home side in front of what should be a packed Suncorp crowd makes for a big start.",
+  "## Friday",
+  "The Tigers and Sharks get Friday underway at 6:00pm before the Storm meet the Dolphins at 8:05pm, a tough assignment for the Dolphins in their own backyard.",
+  "## Saturday",
+  "Saturday is the busiest day of the round. The Titans take on the Sea Eagles at 3:00pm, followed by a heavyweight clash between the Rabbitohs and Knights at 5:30pm. The Panthers and Roosters close out the night at 7:45pm in what shapes as the pick of the weekend.",
+  "## Sunday",
+  "The Raiders and Bulldogs start Sunday at 2:00pm, the Warriors and Cowboys follow at 4:05pm, and the Eels and Bears bring the curtain down at 6:15pm in the new Sunday twilight slot that comes with the nine-game rounds.",
+  "## The rest of the draw",
+  "Magic Round is the first section of the Season 14 draw to be officially released. The full fixture list is still expected at the end of the Season 13 International Series."
+  ]},
+
 { id:"report-sam-fij-s13-r3", tag:"International", date:"2026-12-06", report:"intl-13-2-2",
   image:"img/news/sam-fij-s13-r3.webp", imagePos:"center 25%" },
 { id:"report-nzl-ton-s13-r3", tag:"International", date:"2026-12-06", report:"intl-13-2-1",
