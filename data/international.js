@@ -89,10 +89,10 @@ NZL 6 - 24 AUS - Eden Park, Auckland
 
 Round 3:
 AUS 60 - 18 ENG - CommBank Stadium, Sydney
-NZL V TON - Go Media Stadium, Auckland - Saturday 4:05pm
+NZL 10 - 12 TON - Go Media Stadium, Auckland
 
 Final:
-TBC V TBC - Allianz Stadium, Sydney - Sunday 7:35pm
+AUS V TON - Allianz Stadium, Sydney - Sunday 7:35pm
 
 Pacific Championship:
 Round 1:

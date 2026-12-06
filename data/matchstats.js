@@ -14,6 +14,59 @@
    ========================================================= */
 window.MATCH_STATS = {
 
+"intl-13-2-1": `
+Player of the Match: TON Tolutau Koula
+Team Stats:
+Tries 2 - 2
+Goals 1 - 2
+Field Goals 0 - 0
+Possession 42% - 58%
+Completions 6/13 - 7/10
+Errors 8 - 6
+Penalties Conceded 1 - 2
+Tackles 66 - 41
+Missed Tackles 5 - 4
+Line Breaks 19 - 15
+
+NZL:
+1  | FB  | Kalyn Ponga             | 24  | 80 5 28 4 3 0 0 0 0 0 0 2 0 0 0 0 0
+2  | W   | Ronaldo Mulitalo        | 79  | 80 5 88 2 1 0 0 6 0 0 0 0 0 2 0 0 0
+3  | FB  | Kaeo Weekes             | 30  | 80 5 5 6 4 0 0 0 0 0 1 0 0 0 0 0 0
+4  | C   | Casey McLean            | 18  | 80 3 11 2 4 0 0 0 0 0 0 0 0 0 0 0 0
+5  | W   | Jamayne Isaako          | 22  | 80 3 25 2 4 1 0 1 0 0 0 0 1 0 1 0 0
+6  | HB  | Kodi Nikorima           | 38  | 80 7 38 7 4 0 1 2 0 0 0 0 0 0 0 0 0
+7  | HB  | Jahrome Hughes          | 79  | 80 12 136 9 8 0 0 3 2 45 1 2 0 0 0 0 0
+8  | PR  | Moses Leota             | 45  | 62 5 72 1 8 0 0 2 0 0 0 0 0 0 0 0 0
+9  | HK  | Jeremy Marshall-King    | 64  | 80 12 47 28 7 0 0 1 0 0 0 1 0 0 0 0 0
+10 | PR  | James Fisher-Harris     | 33  | 62 5 81 3 4 0 0 2 0 0 0 0 0 0 0 0 0
+11 | SR  | Briton Nikora           | 9   | 80 6 30 5 2 0 0 1 0 0 0 1 0 0 0 0 0
+12 | SR  | Scott Sorensen          | 33  | 80 4 14 5 9 1 0 1 0 0 0 1 0 0 0 0 0
+13 | SR  | Joseph Tapine           | 31  | 69 3 13 3 7 1 0 0 0 0 0 0 0 0 0 0 0
+14 | PR  | Naufahu Whyte           | 10  | 30 1 9 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+15 | HK  | Erin Clark              | 6   | 19 1 2 1 2 2 0 0 0 0 0 0 0 0 0 0 0
+16 | FB  | Keano Kini              | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | SR  | Isaiah Papali'i         | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+TON:
+1  | W   | Lehi Hopoate            | 28  | 80 5 26 3 3 2 0 0 0 0 0 0 0 0 0 0 0
+2  | W   | Dallin Watene-Zelezniak | 38  | 80 10 46 1 1 0 0 3 0 0 0 0 1 0 0 0 0
+3  | C   | Tolutau Koula           | 80  | 80 8 124 10 0 0 0 6 0 0 0 0 0 1 0 0 0
+4  | C   | Robert Toia             | 18  | 80 1 5 1 1 0 0 0 0 0 0 0 0 0 0 0 0
+5  | W   | Jojo Fifita             | 25  | 80 1 7 3 2 1 1 0 0 0 0 0 0 0 0 0 0
+6  | C   | Kotoni Staggs           | 42  | 80 12 71 8 3 0 0 1 1 7 0 1 0 0 0 0 0
+7  | HB  | Isaiya Katoa            | 31  | 80 7 26 6 1 0 0 0 3 90 0 0 0 0 2 0 0
+8  | PR  | Addin Fonua-Blake       | 33  | 49 3 43 0 5 1 0 2 0 0 0 0 0 0 0 0 0
+9  | HK  | Soni Luke               | 45  | 80 15 45 38 5 0 0 0 0 0 0 0 0 0 0 0 0
+10 | L   | Jason Taumalolo         | 29  | 38 6 54 2 4 0 0 0 0 0 0 0 0 0 0 0 0
+11 | SR  | Haumole Olakau'atu      | 26  | 80 8 27 4 4 0 0 0 0 0 0 1 0 0 0 0 0
+12 | SR  | Eliesa Katoa            | 35  | 80 6 56 5 6 0 0 1 0 0 0 0 1 0 0 0 0
+13 | PR  | Keaon Koloamatangi      | 38  | 66 8 47 5 5 0 0 0 0 0 0 2 0 0 0 0 0
+14 | PR  | Stefano Utoikamanu      | 41  | 42 5 49 4 4 0 0 2 0 0 1 0 0 0 0 0 0
+15 | SR  | Kulikefu Finefeuiaki    | 41  | 42 6 30 1 3 0 0 0 0 0 0 0 0 1 0 0 0
+16 | C   | Paul Alamoti            | 4   | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | SR  | Leka Halasima           | 4   | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+`,
+
 "intl-13-2-0": `
 Player of the Match: AUS Fletcher Sharpe
 Team Stats:
