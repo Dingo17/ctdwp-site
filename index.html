@@ -2180,13 +2180,12 @@ function pscSeason(id){
     const m={home:g[2].toUpperCase(),away:g[7].toUpperCase(),hs:+g[3],as:+g[5],hb:+(g[4]||0),ab:+(g[6]||0)};
     if(g[1]) m.day=DAYS[g[1].toLowerCase()];
     if(g[8]) m.venue=g[8].trim();
-    if(g[9]){ m.note="Also the World Club Challenge"; m.linkMid=`wcc-${id}-0-0`; }
+    if(g[9]){ m.note="World Club Challenge"; m.linkMid=`wcc-${id}-0-0`; }
     if(!teamMap[m.home]||!teamMap[m.away]) console.warn(`Pre-Season Challenge ${id}: unknown team in ${l}`);
     r.matches.push(m);
   });
   const s={id, name:"Season "+id, rounds, points:PSC_POINTS, byePoints:0};
-  const all=seasonTeams(s);   // teams without a game that round have the bye
-  rounds.forEach(x=>{ const inR=new Set(x.matches.flatMap(m=>[m.home,m.away])); x.byes=all.filter(c=>!inR.has(c)).sort((a,b)=>team(a).nick.localeCompare(team(b).nick)); });
+  // no byes are listed: teams without a game that round simply sat out
   return s;
 }
 function pscIds(){ return Object.keys(window.PSC_DATA||{}).map(Number).sort((a,b)=>a-b); }

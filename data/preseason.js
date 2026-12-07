@@ -4,7 +4,6 @@
    line, home side first, with each side's bonus points in brackets:
      Fri MAN 28 (+2) - 22 (0) CBY - Polytec Stadium, Gosford
    Points: 12 for a win, 6 for a draw, 0 for a loss, plus bonus points.
-   Teams without a game in a round have a bye (no points).
    Add "[WCC]" at the end of a line if the game was also the World Club
    Challenge: it's shown here but counted once, as the World Club Challenge.
    ========================================================= */
