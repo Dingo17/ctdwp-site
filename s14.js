@@ -58,6 +58,9 @@ const DH_VEN = {
 };
 const DH_COUNTRY = s => ({JPN:"JPN",ENG:"ENG",USA:"USA",NZ:"NZ"}[s] || "AUS");
 const DH_DOFF = {Thursday:0, Friday:1, Saturday:2, Sunday:3, Monday:4};
+// calendar quirks: the first four games of Round 1 are played a week before the rest of the round,
+// and there's a week off between Rounds 10 and 11
+const DH_EARLY_R1 = 4, DH_BREAK_AFTER = [10];
 const DH_DAYS = ["Thursday","Friday","Saturday","Sunday","Monday"];
 const DH_TRAVEL = [["Home","#f3a7a7"],["Local","#bfe8cf"],["Intrastate","#7ddca4"],["Interstate","#f7cf8f"],["International","#9cc7f5"]];
 const DH_TURN = [["5 days or less","#c9ced6"],["6 days","#f7cf8f"],["7 days","#7ddca4"],["8+ days","#9cc7f5"]];
@@ -92,7 +95,8 @@ function dhBuild(){
       if(!V) console.warn("Draw Hub: no location for "+venue);
       const dist=V?dhKm(base,V):0, vState=V?V[2]:"NSW";
       const travel = DH_COUNTRY(vState)!==DH_COUNTRY(base[2]) ? "International" : vState!==base[2] ? "Interstate" : dist>100 ? "Intrastate" : home ? "Home" : "Local";
-      const off=(rn-1)*7+(DH_DOFF[m.day]??2), turn=prevOff==null?null:off-prevOff; prevOff=off;
+      const early=rn===1&&r.matches.indexOf(m)<DH_EARLY_R1;
+      const off=(rn-1)*7+DH_BREAK_AFTER.filter(b=>rn>b).length*7-(early?7:0)+(DH_DOFF[m.day]??2), turn=prevOff==null?null:off-prevOff; prevOff=off;
       const hh=h2h[c+"|"+opp]||{w:0,l:0,d:0};
       games.push({rn, ri, r, m, home, opp, venue, V, dist, km:dist<1?0:2*dist, travel, turn, day:m.day, time:m.time, fta:!!m.fta,
         slot:dhSlot(m.time), h2h:hh, oppPrev:prevPos[opp]||null, oppElo:elo[opp]||1500, theme:r.theme||null});
@@ -228,7 +232,7 @@ function dhFixtures(D, C){
       <td class="tv">${dhTv(g)}</td>
       <td class="km">${g.km?dhFmt(g.km)+" km":"–"}</td></tr>`; }).join("");
   return `<section class="dh-card dh-fx"><div class="dh-tw"><table class="dh-table"><thead><tr><th class="rd">Round</th><th class="op">Opponent</th><th>Game Type</th><th>Travel Type</th><th>Event</th><th>Turnaround</th><th>S13 Pos</th><th>Wins</th><th>Losses</th><th>Win %</th><th>Venue</th><th>Day &amp; Time</th><th>Watch On</th><th>Return Trip</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="dh-note">Wins, losses and win % are ${esc(team(C.c).nick)}' all-time Premiership record against that opponent. Turnaround is days since their previous game, counting each round as one week.</p></section>`;
+    <p class="dh-note">Wins, losses and win % are ${esc(team(C.c).nick)}' all-time Premiership record against that opponent. Turnaround is days since their previous game, counting each round as one week (the first four Round 1 games are a week earlier, and there's a week off after Round 10).</p></section>`;
 }
 
 function dhSummary(D, C){

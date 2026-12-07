@@ -1639,7 +1639,10 @@ function originSeries(id){
   const code = n => { n=n.trim().toUpperCase(); return n==="QUEENSLAND"||n==="MAROONS"?"QLD":n==="NEW SOUTH WALES"||n==="BLUES"?"NSW":n; };
   return txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
     const u=l.match(/^(?:game\s*(\w+)\s*[-:]\s*)?(\S+)\s+v(?:s)?\.?\s+(\S+)(?:\s+-\s+(.+))?$/i);
-    if(u){ const m={label:"Game "+(u[1]||i+1),home:code(u[2]),away:code(u[3]),tv:["Channel 9"]}; if(u[4]) m.venue=u[4].trim(); return m; }
+    if(u){ const m={label:"Game "+(u[1]||i+1),home:code(u[2]),away:code(u[3]),tv:["Channel 9"]};
+      if(u[4]){ const segs=u[4].trim().split(/\s+-\s+/), tm=segs.length>1&&segs[segs.length-1].match(/^(\d{1,2}(?::\d\d)?\s*[ap]m)$/i);
+        if(tm){ segs.pop(); m.time=tm[1].replace(/\s+/g,"").toLowerCase(); } m.venue=segs.join(" - "); }
+      return m; }
     const g=l.match(/^(?:game\s*(\w+)\s*[-:]\s*)?(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+?)(?:\s+-\s+(.+))?$/i);
     if(!g){ console.warn(`Origin season ${id}: couldn't read ${l}`); return null; }
     const m={label:"Game "+(g[1]||i+1),home:code(g[2]),away:code(g[5]),hs:+g[3],as:+g[4]};

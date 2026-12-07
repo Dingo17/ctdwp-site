@@ -115,7 +115,7 @@ CRO v MEL - Ocean Protect Stadium, Sydney - Thu 7:50pm [FTA]
 NEW v SYD - McDonald Jones Stadium, Newcastle - Fri 6:00pm
 CBY v PEN - Accor Stadium, Sydney - Fri 8:00pm [FTA]
 DOL v WAR - Suncorp Stadium, Brisbane - Sat 3:00pm
-PER v SGI - Allianz Stadium, Sydney - Sat 3:00pm
+PER v SGI - Allianz Stadium, Sydney - Sat 5:30pm
 MAN v BRI - 4 Pines Park, Sydney - Sat 7:35pm
 CAN v GLD - GIO Stadium, Canberra - Sun 2:00pm
 WST v PAR - Leichhardt Oval, Sydney - Sun 4:05pm [FTA]
@@ -234,8 +234,8 @@ Sun 4:05pm WAR v PEN - Forsyth Barr Stadium, Dunedin
 `;
 
   window.ORIGIN_DATA[14] = `
-Game 1 - QLD v NSW - Adelaide Oval, Adelaide
-Game 2 - QLD v NSW - Suncorp Stadium, Brisbane
-Game 3 - NSW v QLD - Accor Stadium, Sydney
+Game 1 - QLD v NSW - Adelaide Oval, Adelaide - 8:05pm
+Game 2 - QLD v NSW - Suncorp Stadium, Brisbane - 8:05pm
+Game 3 - NSW v QLD - Accor Stadium, Sydney - 8:05pm
 `;
 })();
