@@ -27,7 +27,7 @@ const DB = {
   // first season of each competition the computer punters bet on
   LAUNCH: { draw:14, intl:13, rlwc:14, test:14, origin:14, allstars:14, wcc:14 }
 };
-const DB_FAMC = { draw:"draw", origin:"origin", intl:"intl", rlwc:"intl", test:"intl", allstars:"allstars", wcc:"wcc" };
+const DB_FAMC = { draw:"draw", origin:"origin", intl:"intl", rlwc:"intl", test:"intl", allstars:"allstars", wcc:"wcc", psc:"draw" };
 const DB_LADDER = (()=>{ const L=[]; for(let p=101;p<=200;p++) L.push(p/100); for(let p=205;p<=300;p+=5) L.push(p/100); for(let p=310;p<=400;p+=10) L.push(p/100);
   [4.2,4.4,4.5,4.6,4.8,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,11,12,13,14,15,17,19,21,23,26,29,31,34,41,46,51,61,67,71,81,91,101,126,151,201,251,301,401,501].forEach(x=>L.push(x)); return L; })();
 

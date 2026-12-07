@@ -20,6 +20,7 @@ function rpWhen(g){   // "Round 11 of Season 13", "the Season 13 Grand Final", "
   if(g.c==="test"){ const mm=(m.label||"").match(/^(.*?)\s*-\s*(Game \d+)$/); return mm?`${mm[2]} of the ${S} ${mm[1]}`:`a ${S} Test`; }
   if(g.c==="allstars") return `the ${S} All Stars clash`;
   if(g.c==="wcc") return `the ${S} World Club Challenge`;
+  if(g.c==="psc") return `${r.name} of the ${S} Pre-Season Challenge`;
   return `${r.name} of ${S}`;
 }
 function rpCompName(c){ const x=MC_COMP[c]; return x?x.name():""; }
