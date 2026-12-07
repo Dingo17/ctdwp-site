@@ -123,8 +123,12 @@
 .dh-pill.dark{background:#111}
 .dh-table .tn.short{color:#c0141c;font-weight:800}
 .dh-table .tn.long{color:#0a7a34;font-weight:700}
-.dh-table .tv img{height:16px;margin:0 4px;vertical-align:middle;opacity:.8}
-.dh-table .tv img[alt="Foxtel"],.dh-table .tv img[alt="9Now"]{height:11px;opacity:1}
+/* Watch On: every channel in one light grey */
+.dh-table td.tv{white-space:nowrap}
+.dh-table .tv img{height:14px;width:auto;margin:0 7px;vertical-align:middle;filter:brightness(0) invert(.72);opacity:1}
+.dh-table .tv img[alt="Kayo"]{height:16px}
+.dh-table .tv img[alt="9Now"]{height:9px}
+.dh-table .tv img[alt="Foxtel"]{height:9px}
 .dh-table .km{color:#555;font-size:13px}
 .dh-ring{width:44px;height:44px}
 .dh-ring text{font-size:9px;font-weight:700;fill:#111}
@@ -209,4 +213,25 @@
   .dh-cban-r div{flex:1;min-width:0;padding:8px 6px}
   .dh-glance{grid-template-columns:repeat(6,1fr)}
   .dh-bars a{grid-template-columns:18px 22px 80px 1fr 64px}
+}
+
+/* ---------- From the Season 14 release (body.s14) ---------- */
+/* rounder filter boxes */
+body.s14 .dd-trig,body.s14 .fround,body.s14 .cust-btn{border-radius:8px}
+body.s14 .dd-trig,body.s14 .fround{border-color:#e4e4e4;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+body.s14 .fround .dd-trig{box-shadow:none}
+/* roomier Premiership ladder */
+body.s14 table.lad{min-width:1120px;font-size:14px}
+body.s14 .lad th{padding:14px 9px 10px;color:#555}
+body.s14 .lad td{padding:0 9px;color:#444}
+body.s14 .lad td.c-pos{padding-left:16px}
+body.s14 .lad td.c-logo{width:84px;padding:0 8px}
+body.s14 .lad td.c-name{width:130px;padding-left:18px}
+body.s14 .lad td.c-gap,body.s14 .lad th.c-gap{width:16px;padding:0}
+body.s14 .lad td.c-next{width:64px}
+body.s14 .lad .c-odds{width:96px;padding:0}
+@media (max-width:860px){
+  body.s14 table.lad{min-width:1080px}
+  body.s14 .lad td.c-logo{width:62px;padding:0 4px}
+  body.s14 .lad td.c-name{width:120px}
 }

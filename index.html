@@ -215,7 +215,7 @@ table.rank{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
 .m-venue img.tv{height:20px;width:auto;filter:grayscale(1) brightness(.55) contrast(1.4);opacity:.75}
 .m-venue img.tv[alt="Fox League"]{height:22px;filter:none;opacity:.75}
 .m-venue img.tv[alt="Channel 9"]{height:15px}
-.m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{filter:none;opacity:.75;height:14px}
+.m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{filter:none;opacity:.75;height:10px}
 .m-venue img.tv[alt="Kayo"]{height:17px;filter:grayscale(1) brightness(.35) contrast(1.6);opacity:.75}
 .m-bottom{border-top:1px solid var(--line);padding:14px 24px 16px;text-align:center}
 .m-venue{font-size:14px;color:#444}
@@ -548,7 +548,7 @@ table.ladder{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
   .m-venue img.tv{height:20px}
   .m-venue img.tv[alt="Fox League"]{height:24px}
   .m-venue img.tv[alt="Channel 9"]{height:17px}
-  .m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{height:15px}
+  .m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{height:11px}
   .m-venue img.tv[alt="Kayo"]{height:20px}
   .m-mid .ko2{font-size:20px}
   .match.up .m-row{grid-template-columns:1fr 0 150px 0 1fr;padding:0 6px}
@@ -1438,7 +1438,11 @@ const DAY_NAMES = { Thursday:"Thursday Night Football", Friday:"Friday Night Foo
 // Fox League and Kayo for every game; Channel 9 as well for Friday games, any 4:05pm game and the Four Nations Final.
 const TV_LOGOS = { "Fox League":"logos/TV-FOX-GREY.png", "Foxtel":"logos/TV-FOXTEL-GREY.svg", "Channel 9":"logos/TV-9.png", "9Now":"logos/TV-9NOW-GREY.svg", "Kayo":"logos/TV-KAYO.png" };
 // From the Season 14 release: Foxtel replaces Fox League, and every Channel 9 game also shows 9Now
-const tvNow = list => !window.S14_LIVE ? list : list.flatMap(c=>c==="Fox League"?["Foxtel"]:c==="Channel 9"?["Channel 9","9Now"]:[c]);
+// Free-to-air games run Channel 9, 9Now, Kayo, Foxtel; the rest Foxtel, Kayo
+const tvNow = list => { if(!window.S14_LIVE) return list;
+  const out=list.flatMap(c=>c==="Fox League"?["Foxtel"]:c==="Channel 9"?["Channel 9","9Now"]:[c]);
+  const ORD = out.includes("Channel 9") ? ["Channel 9","9Now","Kayo","Foxtel"] : ["Foxtel","Kayo"];
+  return out.slice().sort((x,y)=>(ORD.indexOf(x)+99)%99-(ORD.indexOf(y)+99)%99); };
 function broadcasters(m,r){ return tvNow(broadcasters0(m,r)); }
 function broadcasters0(m,r){
   if(played(m)) return [];
@@ -3110,6 +3114,7 @@ let keepScrollOnce=false;   // set by the round arrows so the page stays where i
 window.addEventListener("hashchange",()=>{ ladderPanelOpen=false; const keep=keepScrollOnce; keepScrollOnce=false; render(keep); });
 document.getElementById("club-sites").innerHTML=clubSitesHtml();
 if(window.S14_LIVE){   // from the Season 14 release: Season 14 is the default ladder, Foxtel joins the media partners
+  document.body.classList.add("s14");   // roomier ladder and rounder filter boxes (s14.css)
   document.querySelectorAll('a[data-nav="ladder"]').forEach(a=>a.setAttribute("href","#ladder"));
   document.querySelectorAll(".pt-foxtel").forEach(e=>e.hidden=false);
 }

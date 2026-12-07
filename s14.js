@@ -138,7 +138,7 @@ function dhStack(parts, total){   // parts: [[label,colour,value]]
   return `<div class="dh-stack">${parts.map(([l,col,v])=>v>0.05?`<i style="flex:${v/t};background:${col}" title="${esc(l)}: ${Math.round(v*10)/10}">${Math.round(v)||""}</i>`:"").join("")}</div>`; }
 const dhLegend = list => `<div class="dh-legend">${list.map(([l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</div>`;
 const dhCard = (title, sub, body, cls="") => `<section class="dh-card ${cls}"><h3>${esc(title)}<i>/</i></h3>${sub?`<p class="dh-sub">${esc(sub)}</p>`:""}${body}</section>`;
-const dhTv = g => (g.fta?["Channel 9","9Now","Foxtel","Kayo"]:["Foxtel","Kayo"]).map(c=>`<img src="${({"Foxtel":"logos/TV-FOXTEL.svg","9Now":"logos/TV-9NOW.svg"})[c]||TV_LOGOS[c]}" alt="${esc(c)}" title="${esc(c)}">`).join("");
+const dhTv = g => (g.fta?["Channel 9","9Now","Kayo","Foxtel"]:["Foxtel","Kayo"]).map(c=>`<img src="${TV_LOGOS[c]}" alt="${esc(c)}" title="${esc(c)}">`).join("");
 function dhEvent(g){
   const out=[];
   if(g.theme) out.push(`<span class="dh-pill" style="--pc:${DH_THEME_COL(g.theme)}">${esc(g.theme.replace(/ Round$/,""))}</span>`);
