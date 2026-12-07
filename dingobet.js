@@ -112,7 +112,9 @@ function dbRounds(){
     if(ri<0) return;
     const r=s.rounds[ri];
     out.push({c, s, ri, r, comp:(COMPS.find(x=>(COMP_MC[x.id]||x.id)===c)||{name:c}).name,
-      games:r.matches.map((m,mi)=>({c,sid:s.id,ri,mi,s,r,m,fam:DB_FAMC[c]})).filter(g=>g.m.home!=="TBC"&&g.m.away!=="TBC")});
+      games:r.matches.map((m,mi)=>({c,sid:s.id,ri,mi,s,r,m,fam:DB_FAMC[c]})).filter(g=>g.m.home!=="TBC"&&g.m.away!=="TBC")
+        // State of Origin: only the next game in the series is open (series odds stay in Futures)
+        .filter(g=>c!=="origin" || played(g.m) || g.m===r.matches.find(x=>!played(x)))});
   });
   // a competition already under way is listed first (e.g. International Series finals before Season 14 Round 1)
   const pr=["draw","origin","intl","rlwc","test","wcc","allstars"], live=R=>R.s.rounds.some(r=>r.matches.some(played))?0:1;
