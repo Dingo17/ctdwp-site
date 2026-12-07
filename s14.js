@@ -71,6 +71,66 @@ const dhFmt = n => Math.round(n).toLocaleString("en-AU");
 function dhMins(t){ const x=(t||"").match(/(\d+)(?::(\d+))?([ap]m)/); return x?((+x[1]%12)+(x[3]==="pm"?12:0))*60+(+x[2]||0):0; }
 function dhSlot(t){ const m=dhMins(t); return m<17*60?"Afternoon":m<19*60?"Twilight":"Night"; }
 
+/* ---------- Strength of schedule ----------
+   Every club plays every other club once, so simply averaging opponents' ratings
+   just rewards the strongest clubs (they're the only ones who never face themselves).
+   Instead the draw is judged on what actually differs between clubs:
+     Travel            total km travelled                                    25%
+     Rest              days of rest given up to opponents (their turnaround
+                       minus yours, each game)                                20%
+     Short turnarounds 5 days or less = 1, 6 days = 0.5                       15%
+     Venues            games at the opponent's home ground minus games at
+                       your own (neutral venues count as neither)            15%
+     Who's away        strong opponents away, weak ones at home: opponents'
+                       Power Index above/below average, + away, - home      15%
+     Trips in a row    back-to-back interstate or overseas trips, plus
+                       games outside Australia and New Zealand                10%
+   Each factor is put on the same scale (z-score) across the 18 clubs, weighted,
+   and the total is shown as a 0-100 difficulty score (100 = toughest draw). */
+const DH_SOS_FACTORS = [
+  {k:"km",    w:.25, label:"Travel",            fmt:c=>dhFmt(c.km)+" km"},
+  {k:"rest",  w:.20, label:"Rest given up",     fmt:c=>(c.rest>0?"+":"")+c.rest+" days"},
+  {k:"shortW",w:.15, label:"Short turnarounds", fmt:c=>String(c.shortW)},
+  {k:"venue", w:.15, label:"Venue balance",     fmt:c=>`${c.atOpp} away · ${c.atOwn} home`},
+  {k:"oppVen",w:.15, label:"Strong teams away", fmt:c=>c.oppVen>0.75?"Tougher than average":c.oppVen<-0.75?"Kinder than average":"About average"},
+  {k:"b2b",   w:.10, label:"Trips in a row",    fmt:c=>`${c.b2bN} back-to-back${c.ovs?` · ${c.ovs} overseas`:""}`}
+];
+function dhDifficulty(L, clubs, elo){
+  const eAvg=L.reduce((x,c)=>x+(elo[c.c]||1500),0)/L.length;
+  L.forEach(C=>{
+    const own=team(C.c).grounds||[];
+    let rest=0, shortW=0, atOpp=0, atOwn=0, oppVen=0, b2bN=0, prevFar=false;
+    C.pl.forEach(g=>{
+      const O=clubs[g.opp], og=O&&O.pl.find(x=>x.rn===g.rn);
+      g.restDiff = (g.turn!=null && og && og.turn!=null) ? og.turn-g.turn : 0;
+      rest+=g.restDiff;
+      if(g.turn!=null) shortW += g.turn<=5?1:g.turn===6?.5:0;
+      g.venSide = own.includes(g.venue) ? -1 : (team(g.opp).grounds||[]).includes(g.venue) ? 1 : 0;
+      if(g.venSide>0) atOpp++; else if(g.venSide<0) atOwn++;
+      const dev=((elo[g.opp]||1500)-eAvg)/100;
+      oppVen += dev*(g.home?-1:1);
+      const far=g.travel==="Interstate"||g.travel==="International";
+      if(far&&prevFar) b2bN++; prevFar=far;
+      // per-game difficulty, roughly in points: opponent, venue, distance, rest
+      g.diff = dev*4 + g.venSide*3 + (g.dist/1000) + g.restDiff*0.5;
+    });
+    // games outside Australia and New Zealand (Tokyo, Las Vegas, Manchester)
+    const ovs=C.pl.filter(g=>g.V&&!["AUS","NZ"].includes(DH_COUNTRY(g.V[2]))).length;
+    Object.assign(C,{rest, shortW, atOpp, atOwn, venue:atOpp-atOwn, oppVen, b2bN, ovs, b2b:b2bN+ovs});
+    // toughest and kindest five-game stretch
+    let tough=null, kind=null; for(let i=0;i+5<=C.pl.length;i++){ const w=C.pl.slice(i,i+5), a=w.reduce((x,g)=>x+g.diff,0)/5;
+      if(!tough||a>tough.a) tough={a,from:w[0].rn,to:w[4].rn}; if(!kind||a<kind.a) kind={a,from:w[0].rn,to:w[4].rn}; }
+    C.tough=tough; C.kind=kind;
+  });
+  const z={}; DH_SOS_FACTORS.forEach(f=>{ const v=L.map(c=>c[f.k]), m=v.reduce((a,b)=>a+b,0)/v.length, sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)||1;
+    L.forEach(c=>{ (c.z=c.z||{})[f.k]=(c[f.k]-m)/sd; });
+    L.slice().sort((a,b)=>b[f.k]-a[f.k]).forEach((c,i)=>{ (c.fRank=c.fRank||{})[f.k]=i+1; }); });
+  L.forEach(c=>c.sosRaw=DH_SOS_FACTORS.reduce((x,f)=>x+f.w*c.z[f.k],0));
+  const lo=Math.min(...L.map(c=>c.sosRaw)), hi=Math.max(...L.map(c=>c.sosRaw));
+  L.forEach(c=>c.sos=Math.round(20+(c.sosRaw-lo)/((hi-lo)||1)*80));   // 20 (kindest) to 100 (toughest)
+  L.slice().sort((a,b)=>b.sosRaw-a.sosRaw).forEach((c,i)=>c.sosRank=i+1);
+}
+
 let DH_CACHE=null;
 function dhBuild(){
   if(DH_CACHE) return DH_CACHE;
@@ -109,11 +169,8 @@ function dhBuild(){
     let best={H:[0,0,0],A:[0,0,0]}, run=null; pl.forEach(g=>{ const k=g.home?"H":"A";
       if(run&&run.k===k){ run.n++; run.to=g.rn; } else run={k,n:1,from:g.rn,to:g.rn};
       if(run.n>best[k][0]) best[k]=[run.n,run.from,run.to]; });
-    // toughest and kindest five-game stretch by opponents' pre-season power index
-    let tough=null, kind=null; for(let i=0;i+5<=pl.length;i++){ const w=pl.slice(i,i+5), a=w.reduce((x,g)=>x+g.oppElo,0)/5;
-      if(!tough||a>tough.a) tough={a,from:w[0].rn,to:w[4].rn}; if(!kind||a<kind.a) kind={a,from:w[0].rn,to:w[4].rn}; }
     const longest=pl.slice().sort((a,b)=>b.dist-a.dist)[0];
-    clubs[c]={c, base, games, pl, turnB, trav, grid, best, tough, kind, longest,
+    clubs[c]={c, base, games, pl, turnB, trav, grid, best, longest,
       km:pl.reduce((x,g)=>x+g.km,0), fta:pl.filter(g=>g.fta).length,
       prime:pl.filter(g=>(g.day==="Thursday"||g.day==="Friday"||g.day==="Monday")&&g.slot==="Night").length,
       sos:pl.reduce((x,g)=>x+g.oppElo,0)/pl.length, homeN:pl.filter(g=>g.home).length,
@@ -121,7 +178,8 @@ function dhBuild(){
       venues:Object.entries(pl.reduce((o,g)=>(o[g.venue]=(o[g.venue]||0)+1,o),{})).sort((a,b)=>b[1]-a[1])};
   });
   const L=Object.values(clubs), rankBy=(k,desc=true)=>{ const o=L.slice().sort((a,b)=>desc?b[k]-a[k]:a[k]-b[k]); o.forEach((x,i)=>x[k+"Rank"]=i+1); };
-  rankBy("km"); rankBy("fta"); rankBy("sos"); rankBy("prime");
+  dhDifficulty(L, clubs, elo);
+  rankBy("km"); rankBy("fta"); rankBy("prime");
   const avgOf=f=>L.reduce((x,c)=>x+f(c),0)/L.length;
   const lg={km:avgOf(c=>c.km), fta:avgOf(c=>c.fta), prime:avgOf(c=>c.prime),
     turnB:[0,1,2,3].map(i=>avgOf(c=>c.turnB[i])), trav:Object.fromEntries(DH_TRAVEL.map(([k])=>[k,avgOf(c=>c.trav[k])])),
@@ -190,9 +248,8 @@ function dhHome(D){
   const L=Object.values(D.clubs);
   const bars=(title,sub,key,fmt,unit,desc=true)=>{ const o=L.slice().sort((a,b)=>desc?b[key]-a[key]:a[key]-b[key]), mx=Math.max(...L.map(c=>c[key]))||1;
     return dhCard(title,sub,`<ol class="dh-bars">${o.map((c,i)=>`<li><a href="#drawhub-14-${c.c}"><span class="r">${i+1}</span>${logo(c.c,"sm")}<span class="n">${esc(team(c.c).nick)}</span><span class="bar"><i style="width:${(c[key]/mx*100).toFixed(1)}%;background:${CLUB_BG[c.c]||"#111"}"></i></span><b>${fmt(c[key])}${unit}</b></a></li>`).join("")}</ol>`); };
-  const sosMin=Math.min(...L.map(c=>c.sos)), sosMax=Math.max(...L.map(c=>c.sos));
-  const sosCard=dhCard("Toughest draws","Average pre-season Power Index of each club's 17 opponents",
-    `<ol class="dh-bars">${L.slice().sort((a,b)=>b.sos-a.sos).map((c,i)=>`<li><a href="#drawhub-14-${c.c}"><span class="r">${i+1}</span>${logo(c.c,"sm")}<span class="n">${esc(team(c.c).nick)}</span><span class="bar"><i style="width:${(12+(c.sos-sosMin)/(sosMax-sosMin||1)*88).toFixed(1)}%;background:${CLUB_BG[c.c]||"#111"}"></i></span><b>${i<3?"Hard":i>14?"Kind":""}</b></a></li>`).join("")}</ol>`);
+  const sosCard=dhCard("Toughest draws","Difficulty score out of 100: travel, rest, turnarounds, venues and when the strong teams are away",
+    `<ol class="dh-bars">${L.slice().sort((a,b)=>a.sosRank-b.sosRank).map((c,i)=>`<li><a href="#drawhub-14-${c.c}"><span class="r">${i+1}</span>${logo(c.c,"sm")}<span class="n">${esc(team(c.c).nick)}</span><span class="bar"><i style="width:${c.sos}%;background:${CLUB_BG[c.c]||"#111"}"></i></span><b>${c.sos}</b></a></li>`).join("")}</ol>`);
   // marquee games
   const mq=D.all.filter(x=>{ const V=DH_VEN[venueOf(x.m)]; return (V&&DH_COUNTRY(V[2])!=="AUS"&&!(x.m.home==="WAR"&&DH_COUNTRY(V[2])==="NZ"))||x.m.day==="Monday"||(V&&["NT","SA"].includes(V[2])); });
   const mqCard=dhCard("Marquee fixtures","Overseas games, Monday nights and footy on the road",
@@ -256,13 +313,11 @@ function dhSummary(D, C){
      <div class="dh-mini"><div><b>${C.prime}</b><span>Prime-time nights · #${C.primeRank}</span></div><div><b>${C.fta}</b><span>Free-to-air · avg ${lg.fta.toFixed(1)}</span></div><div><b>${C.pl.filter(g=>g.slot==="Afternoon").length}</b><span>Afternoon games</span></div></div>`);
   // strength of schedule + streaks
   const rngTxt=x=>x?`Rounds ${x.from}–${x.to}`:"–";
-  const sos=dhCard("Strength of schedule","Based on the Dingo Power Index pre-season rankings",
-    `<div class="dh-sos"><div class="dh-sos-n"><b>#${C.sosRank}</b><span>toughest draw of ${D.codes.length}</span></div>
-     <ul><li><span>Toughest stretch</span><b>${rngTxt(C.tough)}</b></li><li><span>Kindest stretch</span><b>${rngTxt(C.kind)}</b></li>
+  const sos=dhCard("Strength of schedule","Travel, rest, turnarounds, venues and when the strong teams are away",
+    `<div class="dh-sos"><div class="dh-sos-n"><b>#${C.sosRank}</b><span>toughest draw of ${D.codes.length} · difficulty ${C.sos}/100</span></div>
+     <ul>${DH_SOS_FACTORS.map(f=>`<li><span>${f.label} <em class="dh-fr${C.fRank[f.k]<=4?" hi":C.fRank[f.k]>=D.codes.length-3?" lo":""}">#${C.fRank[f.k]}</em></span><b>${f.fmt(C)}</b></li>`).join("")}
+     <li><span>Toughest stretch</span><b>${rngTxt(C.tough)}</b></li><li><span>Kindest stretch</span><b>${rngTxt(C.kind)}</b></li>
      <li><span>Longest home stand</span><b>${C.best.H[0]} games${C.best.H[0]>1?` (Rd ${C.best.H[1]}–${C.best.H[2]})`:""}</b></li>
-     <li><span>Games against last season's top 8</span><b>${C.pl.filter(g=>g.oppPrev&&g.oppPrev<=8).length}</b></li>
-     <li><span>Games against last season's top 4</span><b>${C.pl.filter(g=>g.oppPrev&&g.oppPrev<=4).length}</b></li>
-     <li><span>Short turnarounds (5 days or less)</span><b>${C.shortT}</b></li>
      <li><span>Longest road trip</span><b>${C.best.A[0]} games${C.best.A[0]>1?` (Rd ${C.best.A[1]}–${C.best.A[2]})`:""}</b></li></ul></div>`);
   const ven=`<h4 class="dh-h4">Venues</h4><ul class="dh-ven">${C.venues.map(([v,n])=>`<li><span>${esc(v)}</span><b>${n}</b></li>`).join("")}</ul>`;
   const map=dhCard("Travel map","Every trip from "+team(C.c).grounds[0].split(",")[0]+" and back",dhMap(C)+ven,"dh-wide");

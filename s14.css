@@ -171,6 +171,9 @@
 .dh-sos-n b{display:block;font-size:34px;font-weight:800;color:var(--accent)}
 .dh-sos-n span{font-size:13px}
 .dh-sos ul{list-style:none;margin:0;padding:0}
+.dh-fr{font-style:normal;font-size:11px;font-weight:700;color:#777;background:#f0f0f0;border-radius:10px;padding:1px 6px;margin-left:6px}
+.dh-fr.hi{background:#fde2e2;color:#b3261e}
+.dh-fr.lo{background:#dcf5e5;color:#137a3e}
 .dh-ven{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
 .dh-ven li{break-inside:avoid}
 .dh-h4{margin:16px 0 4px;font-size:15px}
