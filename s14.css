@@ -221,7 +221,7 @@ body.s14 .dd-trig,body.s14 .fround,body.s14 .cust-btn{border-radius:8px}
 body.s14 .dd-trig,body.s14 .fround{border-color:#e4e4e4;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 body.s14 .fround .dd-trig{box-shadow:none}
 /* roomier Premiership ladder: wider page, fixed column widths, stats spread evenly */
-body.s14 .pbody.lad-body,body.s14 .ph2:has(+ .pbody.lad-body) .inner{max-width:1400px}
+body.s14 .pbody.lad-body,body.s14 .ph2:has(+ .pbody.lad-body) .inner{max-width:1320px}
 body.s14 table.lad{min-width:1120px;font-size:14px}
 body.s14 .lad th{padding:14px 6px 10px;color:#555}
 body.s14 .lad td{padding:0 6px;color:#444}
