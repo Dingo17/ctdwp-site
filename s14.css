@@ -220,18 +220,26 @@
 body.s14 .dd-trig,body.s14 .fround,body.s14 .cust-btn{border-radius:8px}
 body.s14 .dd-trig,body.s14 .fround{border-color:#e4e4e4;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 body.s14 .fround .dd-trig{box-shadow:none}
-/* roomier Premiership ladder */
+/* roomier Premiership ladder: wider page, fixed column widths, stats spread evenly */
+body.s14 .pbody.lad-body,body.s14 .ph2:has(+ .pbody.lad-body) .inner{max-width:1400px}
 body.s14 table.lad{min-width:1120px;font-size:14px}
-body.s14 .lad th{padding:14px 9px 10px;color:#555}
-body.s14 .lad td{padding:0 9px;color:#444}
-body.s14 .lad td.c-pos{padding-left:16px}
-body.s14 .lad td.c-logo{width:84px;padding:0 8px}
-body.s14 .lad td.c-name{width:130px;padding-left:18px}
-body.s14 .lad td.c-gap,body.s14 .lad th.c-gap{width:16px;padding:0}
-body.s14 .lad td.c-next{width:64px}
-body.s14 .lad .c-odds{width:96px;padding:0}
-@media (max-width:860px){
-  body.s14 table.lad{min-width:1080px}
-  body.s14 .lad td.c-logo{width:62px;padding:0 4px}
-  body.s14 .lad td.c-name{width:120px}
+body.s14 .lad th{padding:14px 6px 10px;color:#555}
+body.s14 .lad td{padding:0 6px;color:#444}
+@media (min-width:861px){
+  body.s14 table.lad{table-layout:fixed}
+  body.s14 .lad th.c-pos{width:56px}
+  body.s14 .lad th.c-team{width:72px}
+  body.s14 .lad th.c-tname{width:132px}
+  body.s14 .lad th.c-gap{width:14px}
+  body.s14 .lad th.c-next{width:64px}
+  body.s14 .lad th.c-odds{width:96px}
+  body.s14 .lad td.c-pos{padding-left:18px}
+  body.s14 .lad td.c-logo{padding:0 4px}
+  body.s14 .lad td.c-name{padding-left:18px}
+  body.s14 .lad td.c-gap{padding:0}
+  body.s14 .lad .c-odds{padding:0}
+}
+@media (min-width:861px) and (max-width:1320px){
+  body.s14 .lad td.c-logo,body.s14 .lad th.c-team{left:56px}
+  body.s14 .lad td.c-name,body.s14 .lad th.c-tname{left:128px}
 }

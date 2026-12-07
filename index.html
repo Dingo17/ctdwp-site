@@ -1627,7 +1627,7 @@ function ladderPremOdds(s){
 function fullLadder(rows, prev, cut=COMP.finalsSpots, odds=null){
   const cols = LADDER_OPTIONS.filter(o=>ladderCols.includes(o.key));
   const prevPos = prev ? Object.fromEntries(prev.map((r,i)=>[r.code,i])) : null;
-  const head = `<tr><th class="c-pos">Pos</th><th class="c-team">Team</th><th class="c-tname"></th><th class="c-gap"></th><th>Played</th><th>Points</th>${cols.map(c=>`<th>${c.head}</th>`).join("")}<th>Next</th>${odds?`<th class="c-odds"><a href="#dingobet-futures" title="Premiership odds at Dingobet"><b>dingo</b>bet<i></i></a></th>`:""}</tr>`;
+  const head = `<tr><th class="c-pos">Pos</th><th class="c-team">Team</th><th class="c-tname"></th><th class="c-gap"></th><th>Played</th><th>Points</th>${cols.map(c=>`<th>${c.head}</th>`).join("")}<th class="c-next">Next</th>${odds?`<th class="c-odds"><a href="#dingobet-futures" title="Premiership odds at Dingobet"><b>dingo</b>bet<i></i></a></th>`:""}</tr>`;
   const body = rows.map((r,i)=>{
     const t=team(r.code);
     let mv=""; if(prevPos && prevPos[r.code]!=null){ const d=prevPos[r.code]-i; if(d>0) mv='<span class="mv up">▲</span>'; else if(d<0) mv='<span class="mv dn">▼</span>'; }
@@ -2335,7 +2335,7 @@ function viewLadder(sid, rno){
   const prev = k>0 ? computeLadder(s, reg[k-1]) : null;
   const base=`ladder-${s.id}-`;
   const roundCtl = roundBox(base, reg.map((ri,j)=>({n:j+1,label:s.rounds[ri].name,cur:ri===upto})));
-  return `${pageHead("Ladder")}<div class="pbody">
+  return `${pageHead("Ladder")}<div class="pbody lad-body">
     <div class="filters lad-filters">${compSelect("ladder",s)}${seasonSelect(s,"ladder-")}${roundCtl}
       <div class="cust"><button class="cust-btn" onclick="toggleLadderPanel()">${ladderPanelOpen?'<span class="cb-text">Hide Ladder Options</span> <span class="x">✕</span>':'<span class="cb-text">Customise Ladder</span> '+ICON_SLIDERS}</button>${ladderPanel()}</div>
     </div>
