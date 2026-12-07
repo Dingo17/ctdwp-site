@@ -15,6 +15,7 @@ window.S14_RELEASE = "2026-12-10T17:00:00+11:00";   // Thursday 10 December, 5pm
 
   window.SEASON_DATA[14] = {
     byePoints: 2,
+    tieByName: true,   // before Round 1 (and on any full tie) the ladder runs in location order
     results: `
 Round 1:
 MEL v CBY - MUFG Stadium, Tokyo - Sat 7:30pm

@@ -215,6 +215,7 @@ table.rank{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
 .m-venue img.tv{height:20px;width:auto;filter:grayscale(1) brightness(.55) contrast(1.4);opacity:.75}
 .m-venue img.tv[alt="Fox League"]{height:22px;filter:none;opacity:.75}
 .m-venue img.tv[alt="Channel 9"]{height:15px}
+.m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{filter:none;opacity:.75;height:14px}
 .m-venue img.tv[alt="Kayo"]{height:17px;filter:grayscale(1) brightness(.35) contrast(1.6);opacity:.75}
 .m-bottom{border-top:1px solid var(--line);padding:14px 24px 16px;text-align:center}
 .m-venue{font-size:14px;color:#444}
@@ -291,6 +292,15 @@ table.lad{width:100%;border-collapse:collapse;min-width:1080px;font-size:15px;ba
 .lad th.c-gap{border-right:none}
 .lad td.pts{font-weight:700}
 .lad td.c-next{width:60px}
+.lad .c-odds{width:92px;padding:0;background:#0b5ea8!important;color:#fff}
+.lad td.c-odds{border-bottom:1px solid rgba(255,255,255,.28)}
+.lad tr.cut td.c-odds{border-bottom:1px solid rgba(255,255,255,.28)}
+.lad .c-odds a{display:flex;align-items:center;justify-content:center;height:100%;min-height:56px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.lad th.c-odds a{min-height:0;padding:12px 8px 8px;font-style:italic;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.lad th.c-odds a b{color:var(--accent);font-weight:800}
+.lad th.c-odds a i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:2px;align-self:flex-start;margin-top:3px}
+.lad tbody tr:hover td.c-odds{background:#0a539a!important}
+.lad td.c-odds a:hover{text-decoration:underline}
 .lad .nlogo{width:28px;height:28px;object-fit:contain;display:block;margin:0 auto}
 .lad .bye{font-weight:300;font-size:12px;letter-spacing:.08em}
 .lad tr.cut td{border-bottom:2px solid var(--accent)}
@@ -353,6 +363,8 @@ table.ladder{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
 .pt-h{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid #e5e5e5;margin-bottom:22px}
 .pt-logos{display:flex;align-items:center;gap:34px;min-height:48px}
 .pt-logos img{height:34px;width:auto}
+.pt-logos img.pt-foxtel{height:22px}
+.pt-logos img[hidden]{display:none}
 .pt-westpac{height:44px!important}
 .pt-grid{display:grid;grid-template-columns:repeat(4,auto);gap:22px 34px;align-items:center;justify-items:center}
 .pt-grid .pt-wide{height:46px}.pt-grid .pt-kfc{height:30px}.pt-grid .pt-sq{height:52px}.pt-grid .pt-disc{height:34px}
@@ -536,6 +548,7 @@ table.ladder{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
   .m-venue img.tv{height:20px}
   .m-venue img.tv[alt="Fox League"]{height:24px}
   .m-venue img.tv[alt="Channel 9"]{height:17px}
+  .m-venue img.tv[alt="Foxtel"],.m-venue img.tv[alt="9Now"]{height:15px}
   .m-venue img.tv[alt="Kayo"]{height:20px}
   .m-mid .ko2{font-size:20px}
   .match.up .m-row{grid-template-columns:1fr 0 150px 0 1fr;padding:0 6px}
@@ -788,7 +801,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
   .club-hero-in{gap:16px;padding:28px 16px}.club-hero-logo{width:76px;height:76px}.club-hero h1{font-size:26px}
   .club-tiles{grid-template-columns:repeat(2,1fr)}
   .club-hon,.club-fb{grid-template-columns:1fr}
-  .pt-logos{gap:20px}.pt-logos img{height:26px}
+  .pt-logos{gap:20px}.pt-logos img{height:26px}.pt-logos img.pt-foxtel{height:17px}
   .pt-grid{grid-template-columns:repeat(3,auto)}.pt-grid .pt-sq{height:40px}.pt-grid .pt-wide{height:34px}
   .partners .wrap{flex-direction:column;align-items:center;gap:30px}
   .pt-col{width:100%;text-align:center}
@@ -924,7 +937,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <section class="ack"><div class="ack-in"><p>The <span data-comp-name></span> acknowledges the Traditional Custodians of the lands on which we gather and play. We pay our respects to Elders past and present, and honour the enduring cultures, stories and connection to Country of Aboriginal and Torres Strait Islander peoples.</p></div></section>
 <section class="partners"><div class="wrap">
   <div class="pt-col"><div class="pt-h">Premier partner</div><div class="pt-logos"><img class="pt-westpac" src="partners/westpac.svg" alt="Westpac"></div></div>
-  <div class="pt-col"><div class="pt-h">Media partners</div><div class="pt-logos"><img src="logos/TV-9.png" alt="Channel 9"><img src="logos/TV-KAYO.png" alt="Kayo"><img src="logos/TV-FOX.png" alt="Fox League"></div></div>
+  <div class="pt-col"><div class="pt-h">Media partners</div><div class="pt-logos"><img src="logos/TV-9.png" alt="Channel 9"><img src="logos/TV-KAYO.png" alt="Kayo"><img src="logos/TV-FOX.png" alt="Fox League"><img src="logos/TV-FOXTEL.svg" alt="Foxtel" class="pt-foxtel" hidden></div></div>
   <div class="pt-col pt-major"><div class="pt-h">Major partners</div><div class="pt-logos pt-grid">
     <span class="pt-bet"><b>dingo</b>bet<i></i></span>
     <img src="partners/ampol.svg" alt="Ampol" class="pt-wide"><img src="partners/telstra.svg" alt="Telstra" class="pt-sq"><img src="partners/discord.svg" alt="Discord" class="pt-disc">
@@ -1025,7 +1038,7 @@ const TEAMS = [
 ];
 const TERTIARY = ["BRI","CRO","MEL","SOU"]; // used on black backgrounds
 const SECONDARY = ["BRI","CAN","CRO","GLD","MAN","MEL","NEW","NQL","PAR","PER","SOU","SYD","WAR","WST"]; // no 2nd logo: CBY, PEN, SGI, DOL
-TEAMS.forEach(t => { t.logo = `logos/${t.code}.svg`; t.ladderLogo = SECONDARY.includes(t.code) ? `logos/${t.code}2.svg` : t.logo; t.darkLogo = TERTIARY.includes(t.code) ? `logos/${t.code}3.svg` : t.ladderLogo; });
+TEAMS.forEach(t => { t.logo = (window.S14_LIVE && t.code==="NEW") ? "logos/NEW-BADGE.svg" : `logos/${t.code}.svg`; t.ladderLogo = SECONDARY.includes(t.code) ? `logos/${t.code}2.svg` : t.logo; t.darkLogo = TERTIARY.includes(t.code) ? `logos/${t.code}3.svg` : t.ladderLogo; });
 
 /* =========================================================
    SEASONS — SAMPLE RESULTS ONLY (real results replace these)
@@ -1167,7 +1180,7 @@ function computeLadder(s, upto){
     row.next = um ? (um.home===row.code?um.away:um.home) : look(nx);
   });
   const rowsOut = Object.values(rows).map(r=>({...r,PD:r.PF-r.PA,Pts:r.W*P.win+r.D*P.draw+r.L*P.loss+r.B*(s.byePoints??P.bye)+r.BP}))
-    .sort((x,y)=>y.Pts-x.Pts || y.PD-x.PD || y.PF-x.PF || (s.tieByName ? team(x.code).name.localeCompare(team(y.code).name) : team(x.code).nick.localeCompare(team(y.code).nick)));
+    .sort((x,y)=>y.Pts-x.Pts || y.PD-x.PD || y.PF-x.PF || (s.tieByName ? team(x.code).name.replace(/^The /,"").localeCompare(team(y.code).name.replace(/^The /,"")) : team(x.code).nick.localeCompare(team(y.code).nick)));
   rowsOut.upto = upto;
   rowsOut.after = s.rounds[upto] ? s.rounds[upto].name : null;
   rowsOut.complete = regularIdx(s).every(i=>s.rounds[i].matches.every(played));
@@ -1242,6 +1255,7 @@ function parseSeason(id, def){
     all.forEach(c=>{ if(!seen.has(c) && !r.byes.includes(c)) r.byes.push(c); }); });
   const season={id,name:"Season "+id,rounds};
   if(def.byePoints!=null) season.byePoints=def.byePoints;
+  if(def.tieByName) season.tieByName=true;
   // finals labels from the regular-season ladder
   const ladder=computeLadder(season), pos=Object.fromEntries(ladder.map((r,i)=>[r.code,i+1]));
   // a Week 1 game is a Qualifying Final if its loser still plays in Week 2 (second chance); else use ladder spots
@@ -1422,8 +1436,11 @@ const DAY_NAMES = { Thursday:"Thursday Night Football", Friday:"Friday Night Foo
                     Sunday:"Sunday Football", Monday:"Monday Night Football" };
 // TV channels for upcoming International Series games:
 // Fox League and Kayo for every game; Channel 9 as well for Friday games, any 4:05pm game and the Four Nations Final.
-const TV_LOGOS = { "Fox League":"logos/TV-FOX-GREY.png", "Channel 9":"logos/TV-9.png", "Kayo":"logos/TV-KAYO.png" };
-function broadcasters(m,r){
+const TV_LOGOS = { "Fox League":"logos/TV-FOX-GREY.png", "Foxtel":"logos/TV-FOXTEL-GREY.svg", "Channel 9":"logos/TV-9.png", "9Now":"logos/TV-9NOW-GREY.svg", "Kayo":"logos/TV-KAYO.png" };
+// From the Season 14 release: Foxtel replaces Fox League, and every Channel 9 game also shows 9Now
+const tvNow = list => !window.S14_LIVE ? list : list.flatMap(c=>c==="Fox League"?["Foxtel"]:c==="Channel 9"?["Channel 9","9Now"]:[c]);
+function broadcasters(m,r){ return tvNow(broadcasters0(m,r)); }
+function broadcasters0(m,r){
   if(played(m)) return [];
   if(m.tv) return m.tv;
   if(!r.intl){ if(m.fta==null) return []; return m.fta?["Fox League","Kayo","Channel 9"]:["Fox League","Kayo"]; }
@@ -1595,10 +1612,18 @@ const LADDER_OPTIONS = [
 let ladderCols = (()=>{ try{ const v=JSON.parse(localStorage.getItem("ctdwp-ladder-cols")); if(Array.isArray(v)) return v; }catch(e){} return LADDER_OPTIONS.filter(o=>o.def).map(o=>o.key); })();
 let ladderPanelOpen = false;
 
-function fullLadder(rows, prev, cut=COMP.finalsSpots){
+// Dingobet Premiership Winner odds for the season Dingobet is taking futures on
+function ladderPremOdds(s){
+  if(!s || typeof dbFutures!=="function") return null;
+  try{ const F=dbFutures(); if(F.sid!==s.id) return null;
+    const mk=F.markets.find(m=>m.id==="premier"); if(!mk) return null;
+    const o={}; mk.sels.forEach(x=>{ if(x.team && (typeof dbFutResult!=="function" || dbFutResult(x.key)==null)) o[x.team]=x.price; });
+    return Object.keys(o).length ? o : null; }catch(e){ return null; }
+}
+function fullLadder(rows, prev, cut=COMP.finalsSpots, odds=null){
   const cols = LADDER_OPTIONS.filter(o=>ladderCols.includes(o.key));
   const prevPos = prev ? Object.fromEntries(prev.map((r,i)=>[r.code,i])) : null;
-  const head = `<tr><th class="c-pos">Pos</th><th class="c-team">Team</th><th class="c-tname"></th><th class="c-gap"></th><th>Played</th><th>Points</th>${cols.map(c=>`<th>${c.head}</th>`).join("")}<th>Next</th></tr>`;
+  const head = `<tr><th class="c-pos">Pos</th><th class="c-team">Team</th><th class="c-tname"></th><th class="c-gap"></th><th>Played</th><th>Points</th>${cols.map(c=>`<th>${c.head}</th>`).join("")}<th>Next</th>${odds?`<th class="c-odds"><a href="#dingobet-futures" title="Premiership odds at Dingobet"><b>dingo</b>bet<i></i></a></th>`:""}</tr>`;
   const body = rows.map((r,i)=>{
     const t=team(r.code);
     let mv=""; if(prevPos && prevPos[r.code]!=null){ const d=prevPos[r.code]-i; if(d>0) mv='<span class="mv up">▲</span>'; else if(d<0) mv='<span class="mv dn">▼</span>'; }
@@ -1610,7 +1635,7 @@ function fullLadder(rows, prev, cut=COMP.finalsSpots){
       <td class="c-name">${esc(t.nick)}${r.mark?` <span class="lad-mark ${r.mark==="Q"?"q":"e"}" title="${r.mark==="Q"?"Qualified for the final":"Eliminated"}">${r.mark}</span>`:""}</td>`}<td class="c-gap"></td>
       <td>${r.P}</td><td class="pts">${r.Pts}</td>
       ${cols.map(c=>`<td>${c.val(r)}</td>`).join("")}
-      <td class="c-next">${nx}</td></tr>`;
+      <td class="c-next">${nx}</td>${odds?`<td class="c-odds">${odds[r.code]!=null?`<a href="#dingobet-futures" title="${esc(t.nick)} to win the Premiership">$${odds[r.code].toFixed(2)}</a>`:""}</td>`:""}</tr>`;
   }).join("");
   return `<div class="lad-wrap"><table class="lad"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
@@ -2310,7 +2335,7 @@ function viewLadder(sid, rno){
     <div class="filters lad-filters">${compSelect("ladder",s)}${seasonSelect(s,"ladder-")}${roundCtl}
       <div class="cust"><button class="cust-btn" onclick="toggleLadderPanel()">${ladderPanelOpen?'<span class="cb-text">Hide Ladder Options</span> <span class="x">✕</span>':'<span class="cb-text">Customise Ladder</span> '+ICON_SLIDERS}</button>${ladderPanel()}</div>
     </div>
-    ${fullLadder(rows, prev)}
+    ${fullLadder(rows, prev, COMP.finalsSpots, ladderPremOdds(s))}
   </div>`;
 }
 
@@ -2780,7 +2805,7 @@ function viewClub(code){
 const CLUB_BG = { BRI:"#6E1D44", CAN:"#0B2650", CBY:"#2026CB", CRO:"#1478B4", DOL:"#E0151D", GLD:"#0B77A6", MAN:"#6A1232", MEL:"#5A2290",
   NEW:"#0B3D7C", NQL:"#0D1F3C", PAR:"#0B3A8A", PEN:"#2B2B2B", PER:"#252525", SOU:"#00401C", SGI:"#C8202F", SYD:"#0D2C5C", WAR:"#1D2369", WST:"#252525" };
 const CLUB_CARD_LOGO = { BRI:"logos/club/BRI.svg", CAN:"logos/club/CAN.svg", CRO:"logos/club/CRO.svg", MAN:"logos/club/MAN.svg", MEL:"logos/club/MEL.svg",
-  NEW:"logos/club/NEW.svg", NQL:"logos/club/NQL.svg", PER:"logos/club/PER.svg", SOU:"logos/SOU3.svg", WAR:"logos/club/WAR.svg", WST:"logos/club/WST.svg" };
+  NEW:window.S14_LIVE?"logos/NEW-BADGE.svg":"logos/club/NEW.svg", NQL:"logos/club/NQL.svg", PER:"logos/club/PER.svg", SOU:"logos/SOU3.svg", WAR:"logos/club/WAR.svg", WST:"logos/club/WST.svg" };
 function viewClubs(){
   const cname=t=>t.code==="WAR"?"Warriors":t.name.replace(/^The /,"");
   const cards=TEAMS.slice().sort((a,b)=>cname(a).localeCompare(cname(b))).map(t=>`
@@ -3084,6 +3109,10 @@ document.querySelectorAll(".side-nav a,.side-logo").forEach(a=>a.addEventListene
 let keepScrollOnce=false;   // set by the round arrows so the page stays where it is
 window.addEventListener("hashchange",()=>{ ladderPanelOpen=false; const keep=keepScrollOnce; keepScrollOnce=false; render(keep); });
 document.getElementById("club-sites").innerHTML=clubSitesHtml();
+if(window.S14_LIVE){   // from the Season 14 release: Season 14 is the default ladder, Foxtel joins the media partners
+  document.querySelectorAll('a[data-nav="ladder"]').forEach(a=>a.setAttribute("href","#ladder"));
+  document.querySelectorAll(".pt-foxtel").forEach(e=>e.hidden=false);
+}
 render();
 acSideRender(); acInit();
 </script>

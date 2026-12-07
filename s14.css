@@ -124,6 +124,7 @@
 .dh-table .tn.short{color:#c0141c;font-weight:800}
 .dh-table .tn.long{color:#0a7a34;font-weight:700}
 .dh-table .tv img{height:16px;margin:0 4px;vertical-align:middle;opacity:.8}
+.dh-table .tv img[alt="Foxtel"],.dh-table .tv img[alt="9Now"]{height:11px;opacity:1}
 .dh-table .km{color:#555;font-size:13px}
 .dh-ring{width:44px;height:44px}
 .dh-ring text{font-size:9px;font-weight:700;fill:#111}
