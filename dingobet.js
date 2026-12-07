@@ -114,7 +114,9 @@ function dbRounds(){
     out.push({c, s, ri, r, comp:(COMPS.find(x=>(COMP_MC[x.id]||x.id)===c)||{name:c}).name,
       games:r.matches.map((m,mi)=>({c,sid:s.id,ri,mi,s,r,m,fam:DB_FAMC[c]})).filter(g=>g.m.home!=="TBC"&&g.m.away!=="TBC")});
   });
-  const pr=["draw","origin","intl","rlwc","test","wcc","allstars"]; out.sort((a,b)=>pr.indexOf(a.c)-pr.indexOf(b.c));
+  // a competition already under way is listed first (e.g. International Series finals before Season 14 Round 1)
+  const pr=["draw","origin","intl","rlwc","test","wcc","allstars"], live=R=>R.s.rounds.some(r=>r.matches.some(played))?0:1;
+  out.sort((a,b)=>(live(a)-live(b))||(pr.indexOf(a.c)-pr.indexOf(b.c)));
   return DB_ROUNDS=out;
 }
 function dbIsCurrent(mid){ return dbRounds().some(R=>R.games.some(g=>g.m.mid===mid)); }

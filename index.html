@@ -893,6 +893,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <link rel="stylesheet" href="tickets.css">
 <link rel="stylesheet" href="matchstats.css">
 <link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="s14.css">
 </head>
 <body>
 
@@ -952,6 +953,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <script src="data/records.js"></script>
 <script src="data/oneoff.js"></script>
 <script src="data/preseason.js"></script>
+<script src="data/season14.js"></script>
 <script src="data/playerpool.js"></script>
 <script src="data/news.js"></script>
 <script src="account.js"></script>
@@ -967,6 +969,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <script src="players.js"></script>
 <script src="data/matchstats.js"></script>
 <script src="matchstats.js"></script>
+<script src="s14.js"></script>
 <script>
 /* =========================================================
    LOGO (recoloured to follow the theme via currentColor)
@@ -1178,6 +1181,7 @@ const rec = (w,l,dr) => dr ? `${w}-${dr}-${l}` : `${w}-${l}`;
 const REP_HEADINGS = /origin|representative|all stars|international|test match/i;
 const FINALS_HEADINGS = { "q/e finals":"Finals Week 1", "qualifying & elimination finals":"Finals Week 1", "finals week 1":"Finals Week 1",
   "semi finals":"Finals Week 2", "finals week 2":"Finals Week 2", "preliminary finals":"Finals Week 3", "finals week 3":"Finals Week 3", "grand final":"Grand Final" };
+const DAY_FULL={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
 function parseSeason(id, def){
   const byNick = Object.fromEntries(TEAMS.flatMap(t=>[[t.nick.toLowerCase(),t.code],[t.name.toLowerCase(),t.code],[t.code.toLowerCase(),t.code]]));
   byNick["wests tigers"]="WST";
@@ -1198,7 +1202,14 @@ function parseSeason(id, def){
     const m=line.match(/^(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+?)(?:\s+-\s+(.+))?$/);
     if(m && cur){ const g={home:code(m[1]),away:code(m[4]),hs:+m[2],as:+m[3]}; if(m[5]) g.venue=m[5].trim(); cur.matches.push(g); return; }
     const up=line.match(/^(.+?)\s+v(?:s)?\.?\s+(.+?)(?:\s+-\s+(.+))?$/i);   // upcoming: "Broncos v Storm"
-    if(up && cur){ const g={home:code(up[1]),away:code(up[2])}; if(up[3]) g.venue=up[3].trim(); cur.matches.push(g); return; }
+    if(up && cur){ const g={home:code(up[1]),away:code(up[2])};
+      if(up[3]){ let rest=up[3].trim();
+        // optional "- Day time" and "[FTA]" (free-to-air) on the end
+        if(/\[fta\]\s*$/i.test(rest)){ g.fta=true; rest=rest.replace(/\s*\[fta\]\s*$/i,""); }
+        const segs=rest.split(/\s+-\s+/), dt=segs.length>1 && segs[segs.length-1].match(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+(\d{1,2}(?::\d\d)?\s*[ap]m)$/i);
+        if(dt){ segs.pop(); g.day=DAY_FULL[dt[1].toLowerCase()]; g.time=dt[2].replace(/\s+/g,"").toLowerCase(); if(!g.fta) g.fta=false; }
+        if(segs.length) g.venue=segs.join(" - "); }
+      cur.matches.push(g); return; }
     console.warn("Couldn't read line:",line);
   });
   // per-round settings (e.g. Magic Round: one venue, special days)
@@ -1303,7 +1314,10 @@ function heroBlock(){
 function logoOnDark(code){ const t=team(code); if(!t.logo) return logo(code,"sm"); return `<img class="tlogo" src="${esc(t.darkLogo||t.logo)}" alt="${esc(t.nick)}" title="${esc(t.nick)}">`; }
 function fixtureBar(){
   // competition with games coming up (by priority), otherwise the Premiership's latest results
-  const top=orderedComps()[0], comp=compHasUpcoming(top.id)?top:COMPS[0], mcId=COMP_MC[comp.id]||comp.id;
+  // a competition already under way comes first (e.g. the International Series before a new season starts)
+  const upc=orderedComps().filter(c=>compHasUpcoming(c.id));
+  const started=upc.find(c=>{ const id=COMP_MC[c.id]||c.id, sObj=mcSeason(id, Math.max(...mcIds(id))); return sObj && sObj.rounds.some(r=>r.matches.some(played)); });
+  const comp=started||upc[0]||COMPS[0], mcId=COMP_MC[comp.id]||comp.id;
   const s = mcSeason(mcId, Math.max(...mcIds(mcId))), ci=currentRoundIndex(s);
   const gIcon = comp.id==="ctdwp" ? `<svg viewBox="0 0 3000 3000">${LOGO_PATHS}</svg>` : `<span class="fb-ico">${comp.icon}</span>`;
   const from=Math.max(0,ci-2), to=Math.min(s.rounds.length-1,ci+1);
@@ -1363,9 +1377,10 @@ function ladderTable(rows,{mini=false,limit}={}){
 }
 
 function viewHome(){
-  const s=latestSeason();
+  // mini ladder: the latest season that has had a game played
+  const s=SEASONS.filter(x=>x.rounds.some(r=>r.matches.some(played))).pop()||latestSeason();
   const more=NEWS.slice(5,9);
-  return `${heroBlock()}
+  return `${heroBlock()}${typeof s14Banner==="function"?s14Banner():""}
   <section class="section"><div class="wrap home-cols home-wide">
     <div><h2 class="section-title">Latest News <a href="#news">View more ›</a></h2>${more.length?`<div class="grid">${more.map(newsCard).join("")}</div>`:`<div class="empty home-empty">More stories coming soon. <a href="#news">See all news ›</a></div>`}</div>
     <div><h2 class="section-title">Ladder <a href="#ladder-${s.id}">Full ladder ›</a></h2>${ladderTable(computeLadder(s),{mini:true,limit:8})}</div>
@@ -1409,7 +1424,9 @@ const DAY_NAMES = { Thursday:"Thursday Night Football", Friday:"Friday Night Foo
 // Fox League and Kayo for every game; Channel 9 as well for Friday games, any 4:05pm game and the Four Nations Final.
 const TV_LOGOS = { "Fox League":"logos/TV-FOX-GREY.png", "Channel 9":"logos/TV-9.png", "Kayo":"logos/TV-KAYO.png" };
 function broadcasters(m,r){
-  if(!r.intl || played(m)) return [];
+  if(played(m)) return [];
+  if(m.tv) return m.tv;
+  if(!r.intl){ if(m.fta==null) return []; return m.fta?["Fox League","Kayo","Channel 9"]:["Fox League","Kayo"]; }
   const tv=["Fox League","Kayo"];
   if(m.day==="Friday" || m.time==="4:05pm" || (r.isFinal && m.group==="Four Nations")) tv.push("Channel 9");   // Channel 9 always last
   return tv;
@@ -1477,8 +1494,9 @@ const ico = svg => `<span class="ico">${svg}</span>`;
 const ladderImg = c => `<img src="${esc(team(c).ladderLogo)}" alt="">`;
 // page: "draw" | "ladder" | "origin". The ladder only covers the Premiership.
 // competitions with games still to play come first (Premiership, then Origin, then the rest)
-const COMP_PRIORITY = ["ctdwp","origin","intl","rlwc","test","wcc","allstars","psc"];
-const COMP_MC = { ctdwp:"draw" };
+// once the Season 14 draw is released: Premiership, then Pre-Season Challenge, then Origin
+const COMP_PRIORITY = window.S14_LIVE ? ["ctdwp","psc","soo","intl","rlwc","test","wcc","allstars"] : ["ctdwp","soo","intl","rlwc","test","wcc","allstars","psc"];
+const COMP_MC = { ctdwp:"draw", soo:"origin" };
 function compHasUpcoming(id){
   const c=COMP_MC[id]||id, ids=mcIds(c); if(!ids.length) return false;
   const sObj=mcSeason(c, Math.max(...ids));
@@ -1549,7 +1567,7 @@ function viewDraw(sid, arg, page="draw", sObj, only){
     if((r.byes||[]).length) body+=`<div class="bye-card"><div class="bye-label">Byes</div><div class="bye-logos">${r.byes.map(c=>logo(c)).join("")}</div></div>`;
   }
   return `<div class="draw-page"${themeCol?` style="--accent:${themeCol}"`:""}>${pageHead("Draw")}<div class="pbody">
-    <div class="filters${page==="intl"||page==="rlwc"?" lad-filters":""}">${compSelect(page,s)}${seasonSelect(s,page+"-",teamCode?"-"+teamCode:"",only)}${teamSel}${roundCtl}${page==="intl"||page==="rlwc"?`<div class="cust"><a class="cust-btn rank-btn" href="#rankings-${s.id}${page==="rlwc"?"-rlwc":""}">IRL Rankings ${ICON_RANK}</a></div>`:""}</div>
+    <div class="filters${page==="intl"||page==="rlwc"||(page==="draw"&&s.id===14&&window.S14_LIVE)?" lad-filters":""}">${compSelect(page,s)}${seasonSelect(s,page+"-",teamCode?"-"+teamCode:"",only)}${teamSel}${roundCtl}${page==="intl"||page==="rlwc"?`<div class="cust"><a class="cust-btn rank-btn" href="#rankings-${s.id}${page==="rlwc"?"-rlwc":""}">IRL Rankings ${ICON_RANK}</a></div>`:""}${page==="draw"&&s.id===14&&window.S14_LIVE&&typeof DH_ICON!=="undefined"?`<div class="cust"><a class="cust-btn rank-btn" href="#drawhub-14">Draw Hub ${DH_ICON}</a></div>`:""}</div>
     ${body}</div></div>`;
 }
 
@@ -1620,6 +1638,8 @@ function originSeries(id){
   if(!txt) return [];
   const code = n => { n=n.trim().toUpperCase(); return n==="QUEENSLAND"||n==="MAROONS"?"QLD":n==="NEW SOUTH WALES"||n==="BLUES"?"NSW":n; };
   return txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    const u=l.match(/^(?:game\s*(\w+)\s*[-:]\s*)?(\S+)\s+v(?:s)?\.?\s+(\S+)(?:\s+-\s+(.+))?$/i);
+    if(u){ const m={label:"Game "+(u[1]||i+1),home:code(u[2]),away:code(u[3]),tv:["Channel 9"]}; if(u[4]) m.venue=u[4].trim(); return m; }
     const g=l.match(/^(?:game\s*(\w+)\s*[-:]\s*)?(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+?)(?:\s+-\s+(.+))?$/i);
     if(!g){ console.warn(`Origin season ${id}: couldn't read ${l}`); return null; }
     const m={label:"Game "+(g[1]||i+1),home:code(g[2]),away:code(g[5]),hs:+g[3],as:+g[4]};
@@ -2175,6 +2195,9 @@ function pscSeason(id){
   const DAYS={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"};
   txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
     if(l.endsWith(":")){ r={name:l.slice(0,-1).trim().replace(/^round\s*/i,"Round "),matches:[],byes:[]}; rounds.push(r); return; }
+    const u=l.match(/^(mon|tue|wed|thu|fri|sat|sun)\w*\.?,?\s+(\d{1,2}(?::\d\d)?\s*[ap]m):?\s+(\S+)\s+v(?:s)?\.?\s+(\S+)(?:\s+-\s+(.+))?$/i);
+    if(u && r){ const m={home:u[3].toUpperCase(),away:u[4].toUpperCase(),day:DAYS[u[1].toLowerCase()],time:u[2].replace(/\s+/g,"").toLowerCase(),fta:false};
+      if(u[5]) m.venue=u[5].trim(); if(!teamMap[m.home]||!teamMap[m.away]) console.warn(`Pre-Season Challenge ${id}: unknown team in ${l}`); r.matches.push(m); return; }
     const g=l.match(/^(?:(mon|tue|wed|thu|fri|sat|sun)\w*\.?:?\s+)?(\S+)\s+(\d+)\s*(?:\(([+-]?\d+)\))?\s*-\s*(\d+)\s*(?:\(([+-]?\d+)\))?\s+(\S+)(?:\s+-\s+(.+?))?\s*(\[WCC\])?$/i);
     if(!g||!r){ console.warn(`Pre-Season Challenge ${id}: couldn't read ${l}`); return; }
     const m={home:g[2].toUpperCase(),away:g[7].toUpperCase(),hs:+g[3],as:+g[5],hb:+(g[4]||0),ab:+(g[6]||0)};
@@ -3021,6 +3044,7 @@ function render(keepScroll){
   else if(parts[0]==="intlladder"){ html=viewIntlLadder(parts[1],parts[2]); nav="ladder"; }
   else if(parts[0]==="test"){ html=viewTest(parts[1]); nav="draw"; }
   else if(parts[0]==="allstars"||parts[0]==="wcc"){ html=viewOneoff(parts[0],parts[1]); nav="draw"; }
+  else if(parts[0]==="drawhub"){ html=viewDrawHub(parts[1],parts[2],parts[3]); nav="draw"; }
   else if(parts[0]==="psc"){ html=viewPsc(parts[1],parts[2]); nav="draw"; }
   else if(parts[0]==="pscladder"){ html=viewPscLadder(parts[1],parts[2]); nav="ladder"; }
   else if(parts[0]==="rlwc"){ html=viewRlwc(parts[1],parts[2]); nav="draw"; }
