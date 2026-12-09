@@ -246,3 +246,36 @@ body.s14 .lad td{padding:0 6px;color:#444}
   body.s14 .lad td.c-logo,body.s14 .lad th.c-team{left:56px}
   body.s14 .lad td.c-name,body.s14 .lad th.c-tname{left:128px}
 }
+@media (max-width:860px){
+  /* mobile ladder: logo tucked up beside the position, stat columns closer together */
+  body.s14 table.lad{min-width:0;width:max-content;table-layout:fixed}
+  body.s14 .lad th,body.s14 .lad td{padding-left:4px;padding-right:4px}
+  body.s14 .lad th{width:54px}
+  body.s14 .lad th.c-pos{width:36px}
+  body.s14 .lad th.c-team{width:58px}
+  body.s14 .lad th.c-tname{width:100px}
+  body.s14 .lad th.c-gap{width:8px}
+  body.s14 .lad th.c-next{width:54px}
+  body.s14 .lad th.c-odds{width:80px}
+  body.s14 .lad td.c-pos{padding-left:10px}
+  body.s14 .lad td.c-name{padding-left:12px}
+  body.s14 .lad td.c-logo,body.s14 .lad th.c-team{left:36px}
+  body.s14 .lad .c-odds{padding:0}
+  /* draw cards: all broadcasters on one line, evenly spaced */
+  body.s14 .m-venue{justify-content:space-evenly}
+  body.s14 .m-venue img.tv{margin:0 4px 2px}
+  body.s14 .m-venue img.tv[alt="Channel 9"]{height:14px}
+  body.s14 .m-venue img.tv[alt="9Now"]{height:9px}
+  body.s14 .m-venue img.tv[alt="Kayo"]{height:17px}
+  body.s14 .m-venue img.tv[alt="Foxtel"]{height:10px}
+}
+@media (max-width:860px){
+  body.s14 .lad th.c-pos{padding-left:6px;padding-right:0}
+  body.s14 .lad th.c-pos,body.s14 .lad th.c-team{background:#f2f2f2}
+}
+@media (max-width:860px){
+  body.s14 .lad td.c-pos{width:36px}
+  body.s14 .lad td.c-logo{width:58px}
+  body.s14 .lad td.c-name{width:100px}
+  body.s14 .lad td.c-next{width:54px}
+}
