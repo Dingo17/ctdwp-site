@@ -17,6 +17,8 @@ window.NEWS_DATA = [
 /* Match reports (only for games with a cover image): give the match id
    (from its match centre link) and the image. The headline, summary and
    story are written automatically from the result and the match stats. */
+{ id:"report-aus-ton-s13-final", tag:"International", date:"2026-12-09", report:"intl-13-3-1",
+  image:"img/news/aus-ton-s13-final.webp", imagePos:"center 25%" },
 { id:"report-sam-fij-s13-final", tag:"International", date:"2026-12-09", report:"intl-13-3-0",
   image:"img/news/sam-fij-s13-final.webp", imagePos:"center 30%" },
 { id:"s14-magic-round-fixtures", tag:"Draw", date:"2026-12-06",

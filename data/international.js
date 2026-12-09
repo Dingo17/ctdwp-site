@@ -94,7 +94,7 @@ AUS 60 - 18 ENG - CommBank Stadium, Sydney
 NZL 10 - 12 TON - Go Media Stadium, Auckland
 
 Final:
-AUS V TON - Allianz Stadium, Sydney - Sunday 7:35pm
+AUS 44 - 4 TON - Allianz Stadium, Sydney - Sunday 7:35pm
 
 Pacific Championship:
 Round 1:

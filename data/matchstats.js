@@ -14,6 +14,59 @@
    ========================================================= */
 window.MATCH_STATS = {
 
+"intl-13-3-1": `
+Player of the Match: AUS Fletcher Sharpe
+Team Stats:
+Tries 7 - 1
+Goals 8 - 0
+Field Goals 0 - 0
+Possession 59% - 41%
+Completions 10/17 - 2/9
+Errors 8 - 9
+Penalties Conceded 0 - 2
+Tackles 29 - 70
+Missed Tackles 1 - 5
+Line Breaks 33 - 16
+
+AUS:
+1  | FB  | Reece Walsh             | 69  | 80 9 93 9 2 0 0 1 0 0 0 0 0 0 0 0 0
+2  | W   | Xavier Savage           | 84  | 80 5 54 3 3 0 0 2 0 0 0 2 0 1 0 0 0
+3  | FB  | Tom Trbojevic           | 115 | 80 10 157 10 0 0 0 7 0 0 1 0 0 1 0 0 0
+4  | FB  | Latrell Mitchell        | 88  | 80 7 78 4 0 0 0 6 0 0 1 1 0 1 0 0 0
+5  | C   | Jack Bostock            | 92  | 80 3 6 2 3 0 0 2 0 0 0 0 0 2 0 0 0
+6  | 5/8 | Fletcher Sharpe         | 137 | 80 22 190 14 3 0 0 6 1 40 1 1 0 1 0 0 0
+7  | HB  | Nathan Cleary           | 55  | 80 10 67 9 5 0 0 1 1 13 1 3 0 0 6 0 2
+8  | L   | Patrick Carrigan        | 54  | 61 9 45 9 1 0 0 0 0 0 0 0 0 0 0 0 0
+9  | HK  | Harry Grant             | 81  | 80 20 93 36 1 0 0 0 0 0 0 0 0 0 0 0 0
+10 | L   | Cameron Murray          | 46  | 61 7 36 5 1 0 0 0 0 0 0 0 0 0 0 0 0
+11 | SR  | Dylan Lucas             | 116 | 80 14 109 8 3 0 0 4 0 0 2 0 0 1 0 0 0
+12 | SR  | Hudson Young            | 60  | 80 8 50 8 1 1 0 0 0 0 1 0 0 0 0 0 0
+13 | L   | Isaah Yeo               | 61  | 73 11 34 8 3 0 0 2 0 0 0 0 0 0 0 0 0
+14 | SR  | Liam Martin             | 43  | 27 4 23 3 1 0 0 1 0 0 0 1 0 0 0 0 0
+15 | PR  | Reuben Cotter           | 50  | 20 3 29 2 2 0 0 1 0 0 0 0 0 0 0 0 0
+16 | 5/8 | Ethan Strange           | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | Lindsay Collins         | 30  | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+TON:
+1  | W   | Lehi Hopoate            | 18  | 80 3 23 1 3 0 0 0 0 0 0 0 0 0 0 0 0
+2  | W   | Dallin Watene-Zelezniak | 20  | 80 2 4 3 4 2 0 0 0 0 0 0 0 0 0 0 0
+3  | C   | Tolutau Koula           | 31  | 80 2 26 1 4 0 0 1 0 0 0 0 0 0 0 0 0
+4  | C   | Robert Toia             | 15  | 80 1 7 1 2 0 0 0 0 0 0 1 0 0 0 0 0
+5  | W   | Jojo Fifita             | 26  | 80 1 11 1 3 0 0 1 0 0 0 0 0 0 0 0 0
+6  | C   | Kotoni Staggs           | 18  | 80 5 21 4 2 0 0 0 0 0 0 1 0 0 0 0 0
+7  | HB  | Isaiya Katoa            | 54  | 80 4 94 2 8 0 0 4 0 0 1 0 0 0 0 0 0
+8  | PR  | Addin Fonua-Blake       | 15  | 53 1 4 2 5 0 0 0 0 0 0 0 0 0 0 0 0
+9  | HK  | Soni Luke               | 40  | 80 5 24 15 6 3 0 1 0 0 0 1 0 1 0 0 0
+10 | L   | Jason Taumalolo         | 9   | 52 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0 0
+11 | SR  | Haumole Olakau'atu      | 16  | 80 4 35 4 6 0 0 2 0 0 0 2 0 0 0 0 0
+12 | SR  | Eliesa Katoa            | 26  | 80 3 10 3 7 0 0 0 0 0 0 0 0 0 0 0 0
+13 | PR  | Keaon Koloamatangi      | 43  | 66 2 8 2 12 0 0 1 0 0 0 1 2 0 0 0 0
+14 | PR  | Stefano Utoikamanu      | 41  | 42 5 61 2 4 0 0 3 0 0 0 0 0 0 0 0 0
+15 | SR  | Kulikefu Finefeuiaki    | 35  | 28 6 49 5 3 0 0 3 0 0 0 0 0 0 0 0 0
+16 | C   | Paul Alamoti            | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | SR  | Leka Halasima           | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+`,
+
 "intl-13-3-0": `
 Player of the Match: SAM Jeremiah Nanai
 Team Stats:
