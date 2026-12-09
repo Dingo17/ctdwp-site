@@ -14,7 +14,7 @@
    ========================================================= */
 window.MATCH_STATS = {
 
-"intl-13-3-1": `
+"intl-13-3-0": `
 Player of the Match: SAM Jeremiah Nanai
 Team Stats:
 Tries 5 - 5

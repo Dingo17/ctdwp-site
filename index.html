@@ -1708,14 +1708,18 @@ function intlSeason(id){
       const g=l.match(/^(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+?)(?:\s+-\s+(.+))?$/);
       if(!g){ console.warn(`International season ${id}: couldn't read ${l}`); return; }
       m={home:g[1].trim().toUpperCase(),away:g[4].trim().toUpperCase(),hs:+g[2],as:+g[3]};
-      if(g[5]) m.venue=g[5].trim();
+      if(g[5]){ let rest=g[5].trim().split(/\s+-\s+/);
+        // keep a played game's day + time so the round keeps its kick-off order
+        const dt=rest.length>1 && rest[rest.length-1].match(/^(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+(\d{1,2}(?::\d\d)?\s*[ap]m)$/i);
+        if(dt){ rest=rest.slice(0,-1); m.day={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"}[dt[1].toLowerCase()]; m.time=dt[2].replace(/\s+/g,"").toLowerCase(); }
+        m.venue=rest.join(" - "); }
     }
     m.group=group; m.label=isFinal?`${group} ${rname}`:group;
     let r=rounds.find(x=>x.name===rname); if(!r){ r={name:rname,intl:true,isFinal,finals:isFinal,matches:[],byes:[]}; rounds.push(r); }
     if(!teamMap[m.home]||!teamMap[m.away]) console.warn(`International season ${id}: unknown team in ${l}`);
     r.matches.push(m);
   });
-  // upcoming rounds: if every game has a day and time, list them in kick-off order
+  // if every game in a round has a day and time (played games keep theirs), list them in kick-off order
   const DAY_ORDER={Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6,Sunday:7};
   const mins=t=>{ const x=t.match(/(\d+)(?::(\d+))?([ap]m)/); return x?((+x[1]%12)+(x[3]==="pm"?12:0))*60+(+x[2]||0):0; };
   rounds.forEach(r=>{ if(r.matches.length && r.matches.every(m=>m.day&&m.time)) r.matches.sort((a,b)=>(DAY_ORDER[a.day]-DAY_ORDER[b.day])||(mins(a.time)-mins(b.time))); });

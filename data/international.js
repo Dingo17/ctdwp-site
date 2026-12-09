@@ -6,6 +6,8 @@
      ENG 24 - 26 NZL - Old Trafford, Manchester
    Upcoming games, with optional odds and day + time:
    ($1.45) AUS V TON ($3.00) - Suncorp Stadium, Brisbane - Friday 8:10pm
+   When a timed game is played, keep its day + time on the result line
+   so the round keeps its order:  SAM 26 - 30 FIJ - Allianz Stadium, Sydney - Sunday 5:00pm
    Use TBC for a team that isn't known yet (e.g. TBC V TBC in a final).
    Games from different groups in the same round are shown together,
    in the order the groups are listed.
@@ -108,7 +110,7 @@ SAM 6 - 13 FIJ - Santos National Football Stadium, Port Moresby
 PNG 34 - 10 COK - Santos National Football Stadium, Port Moresby
 
 Final:
-SAM 26 - 30 FIJ - Allianz Stadium, Sydney
+SAM 26 - 30 FIJ - Allianz Stadium, Sydney - Sunday 5:00pm
 `
 
 };
