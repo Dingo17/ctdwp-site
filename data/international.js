@@ -108,7 +108,7 @@ SAM 6 - 13 FIJ - Santos National Football Stadium, Port Moresby
 PNG 34 - 10 COK - Santos National Football Stadium, Port Moresby
 
 Final:
-SAM V FIJ - Allianz Stadium, Sydney - Sunday 5:00pm
+SAM 26 - 30 FIJ - Allianz Stadium, Sydney
 `
 
 };

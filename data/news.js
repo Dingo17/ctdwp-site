@@ -17,6 +17,8 @@ window.NEWS_DATA = [
 /* Match reports (only for games with a cover image): give the match id
    (from its match centre link) and the image. The headline, summary and
    story are written automatically from the result and the match stats. */
+{ id:"report-sam-fij-s13-final", tag:"International", date:"2026-12-09", report:"intl-13-3-1",
+  image:"img/news/sam-fij-s13-final.webp", imagePos:"center 30%" },
 { id:"s14-magic-round-fixtures", tag:"Draw", date:"2026-12-06",
   title:"Season 14 Magic Round fixtures revealed: Dragons and Broncos to open Suncorp spectacular",
   summary:"All nine games of Round 9 have been locked in at Suncorp Stadium, with every club, including the returning Bears, heading to Brisbane.",

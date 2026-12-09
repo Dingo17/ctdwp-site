@@ -14,6 +14,59 @@
    ========================================================= */
 window.MATCH_STATS = {
 
+"intl-13-3-1": `
+Player of the Match: SAM Jeremiah Nanai
+Team Stats:
+Tries 5 - 5
+Goals 3 - 5
+Field Goals 0 - 0
+Possession 41% - 59%
+Completions 6/12 - 8/14
+Errors 8 - 6
+Penalties Conceded 1 - 0
+Tackles 58 - 40
+Missed Tackles 1 - 1
+Line Breaks 15 - 21
+
+SAM:
+1  | FB  | Sualauvi Fa'alogo       | 13  | 80 3 12 2 1 1 0 0 0 0 0 0 0 0 0 0 0
+2  | W   | Brian To'o              | 37  | 80 2 17 0 2 0 0 1 0 0 0 0 0 1 0 0 0
+3  | C   | Stephen Crichton        | 67  | 80 6 85 6 4 0 0 2 1 52 2 1 0 1 3 0 0
+4  | FB  | Hamiso Tabuai-Fidow     | 41  | 80 4 28 6 3 0 0 1 0 0 0 0 0 1 0 0 0
+5  | C   | Deine Mariner           | 43  | 80 3 95 2 4 0 0 3 0 0 0 0 0 0 0 0 0
+6  | 5/8 | Jarome Luai             | 23  | 80 7 22 7 2 0 0 0 0 0 0 0 0 0 0 0 0
+7  | 5/8 | Dylan Brown             | 65  | 80 12 83 11 6 0 0 1 1 1 1 1 0 1 0 0 0
+8  | PR  | Payne Haas              | 22  | 64 4 36 3 4 0 0 0 0 0 0 0 0 0 0 0 0
+9  | HK  | Benaiah Ioelu           | 47  | 80 11 47 23 8 0 0 2 0 0 0 0 0 0 0 0 0
+10 | PR  | Terrell May             | 11  | 64 6 34 4 6 0 0 0 0 0 0 1 0 0 0 0 0
+11 | SR  | Jeremiah Nanai          | 73  | 80 8 128 6 4 0 0 4 0 0 1 0 0 1 0 0 0
+12 | SR  | Connelly Lemuelu        | 43  | 80 5 38 5 8 0 0 1 0 0 1 0 0 0 0 0 0
+13 | PR  | Tino Fa'asuamaleaui     | 30  | 67 7 36 2 8 0 0 0 0 0 0 1 1 0 0 0 0
+14 | SR  | Francis Manuleleua      | 14  | 30 4 8 2 2 0 0 0 0 0 0 0 0 0 0 0 0
+15 | PR  | Spencer Leniu           | 6   | 17 2 11 1 1 0 0 0 0 0 0 2 0 0 0 0 0
+16 | SR  | Simi Sasagi             | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+17 | PR  | Junior Paulo            | N/A | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+FIJ:
+1  | FB  | Jahream Bula            | 43  | 80 7 43 5 6 0 0 1 0 0 0 0 0 0 0 0 0
+2  | W   | Maika Sivo              | 72  | 80 5 71 0 2 0 0 5 0 0 0 1 0 2 0 0 0
+3  | W   | Semi Valemei            | 51  | 80 6 59 9 4 0 0 2 0 0 1 0 0 0 0 0 0
+4  | C   | Waqa Blake              | 29  | 80 2 2 2 1 0 0 0 0 0 1 0 0 0 0 0 0
+5  | W   | Sunia Turuva            | 47  | 80 3 24 0 1 0 0 1 0 0 0 0 0 1 0 0 0
+6  | 5/8 | Kurt Donoghoe           | 52  | 80 14 70 10 4 0 0 1 0 0 0 2 0 1 0 0 0
+7  | 5/8 | Brandon Wakeham         | 47  | 80 6 48 5 2 0 0 2 2 105 0 1 0 0 5 0 0
+8  | PR  | Caleb Navale            | 37  | 60 5 45 3 4 0 0 2 0 0 0 0 0 0 0 0 0
+9  | HK  | Apisai Koroisau         | 58  | 80 10 23 33 8 0 0 1 0 0 1 0 0 0 0 0 0
+10 | PR  | Jacob Saifiti           | 40  | 60 8 59 2 4 0 0 0 0 0 0 1 0 1 0 0 0
+11 | SR  | Viliame Kikau           | 45  | 80 6 35 4 4 1 0 1 0 0 1 0 0 0 0 0 0
+12 | SR  | Siua Wong               | 36  | 80 5 30 4 1 0 0 1 0 0 0 0 0 0 0 0 0
+13 | SR  | Taane Milne             | 43  | 66 5 34 4 3 0 0 2 0 0 1 0 0 0 0 0 0
+14 | SR  | Kitione Kautoga         | 15  | 21 2 26 0 1 0 0 0 0 0 0 0 0 0 0 0 0
+15 | PR  | Mitchell Prest          | 26  | 21 4 31 4 1 0 0 1 0 0 0 0 0 0 0 0 0
+16 | W   | Jethro Rinakama         | 16  | 15 1 15 2 0 0 0 1 0 0 0 1 0 0 0 0 0
+17 | SR  | Elijah Keung            | 8   | 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+`,
+
 "intl-13-2-3": `
 Player of the Match: PNG Alex Johnston
 Team Stats:
