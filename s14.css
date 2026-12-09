@@ -279,3 +279,14 @@ body.s14 .lad td{padding:0 6px;color:#444}
   body.s14 .lad td.c-name{width:100px}
   body.s14 .lad td.c-next{width:54px}
 }
+@media (max-width:860px){
+  /* ladder: a little more room for the position, logo just after it */
+  body.s14 .lad th.c-pos,body.s14 .lad td.c-pos{width:54px}
+  body.s14 .lad td.c-pos{padding-left:20px}
+  body.s14 .lad th.c-pos{padding-left:14px}
+  body.s14 .lad th.c-team,body.s14 .lad td.c-logo{width:64px}
+  body.s14 .lad td.c-logo,body.s14 .lad th.c-team{left:54px}
+  /* two broadcasters: grouped in the middle */
+  body.s14 .m-venue:not(:has(img.tv:nth-of-type(3))){justify-content:center}
+  body.s14 .m-venue:not(:has(img.tv:nth-of-type(3))) img.tv{margin:0 22px 2px}
+}
