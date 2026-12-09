@@ -907,6 +907,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <link rel="stylesheet" href="matchstats.css">
 <link rel="stylesheet" href="account.css">
 <link rel="stylesheet" href="s14.css">
+<link rel="stylesheet" href="predictor.css">
 </head>
 <body>
 
@@ -917,6 +918,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
     <a href="#news" data-nav="news">News</a>
     <a href="#drawhome" data-nav="draw">Draw</a>
     <a href="#intlladder" data-nav="ladder">Ladder</a>
+    <a href="#predictor" data-nav="predictor" hidden>Ladder Predictor</a>
     <a href="#power" data-nav="power">Power Rankings</a>
     <a href="#stats" data-nav="stats">Stats</a>
     <a href="#dallym" data-nav="dallym">Dally M Awards</a>
@@ -983,6 +985,7 @@ a.rec-game:hover,.rec-game a:hover{color:var(--ink);text-decoration:underline}
 <script src="data/matchstats.js"></script>
 <script src="matchstats.js"></script>
 <script src="s14.js"></script>
+<script src="predictor.js"></script>
 <script>
 /* =========================================================
    LOGO (recoloured to follow the theme via currentColor)
@@ -3070,7 +3073,9 @@ function render(keepScroll){
   let html, nav="";
   if(h==="news"){ html=viewNews(); nav="news"; }
   else if(h.startsWith("article-")){ html=viewArticle(h.slice(8)); nav="news"; }
-  else if(h==="drawhome"){ location.replace("#"+orderedComps()[0].page); return; }
+  else if(h==="drawhome"){ const oc=orderedComps();
+    // until the Season 14 draw is out, the International Series (its finals) stays the default draw
+    location.replace("#"+((!window.S14_LIVE && !compHasUpcoming(oc[0].id)) ? "intl" : oc[0].page)); return; }
   else if(parts[0]==="draw"){ html=viewDraw(parts[1],parts[2]); nav="draw"; }
   else if(parts[0]==="origin"){ html=viewOrigin(parts[1]); nav="draw"; }
   else if(parts[0]==="intl"){ html=viewIntl(parts[1],parts[2]); nav="draw"; }
@@ -3097,6 +3102,7 @@ function render(keepScroll){
   else if(parts[0]==="records"){ html=viewRecords(parts[1]); nav="records"; }
   else if(parts[0]==="account"){ html=viewAccount(); nav="account"; }
   else if(parts[0]==="ladder"){ html=viewLadder(parts[1],parts[2]); nav="ladder"; }
+  else if(parts[0]==="predictor" && window.S14_LIVE){ html=viewPredictor(parts[1]); nav="predictor"; }
   else html=viewHome();
   document.getElementById("app").innerHTML=html;
   document.getElementById("fixbar").style.display = (nav==="draw"||nav==="ladder"||nav==="records"||nav==="clubs"||nav==="stats"||nav==="pool"||nav==="dingobet"||nav==="power"||nav==="dallym"||nav==="casualty"||nav==="account") ? "none" : "";
@@ -3121,6 +3127,7 @@ if(window.S14_LIVE){   // from the Season 14 release: Season 14 is the default l
   document.body.classList.add("s14");   // roomier ladder and rounder filter boxes (s14.css)
   document.querySelectorAll('a[data-nav="ladder"]').forEach(a=>a.setAttribute("href","#ladder"));
   document.querySelectorAll(".pt-foxtel").forEach(e=>e.hidden=false);
+  document.querySelectorAll('a[data-nav="predictor"]').forEach(e=>e.hidden=false);   // Ladder Predictor
 }
 render();
 acSideRender(); acInit();

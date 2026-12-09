@@ -14,6 +14,36 @@
    ========================================================= */
 window.NEWS_DATA = [
 
+/* Season 14 draw release: only appears once the draw goes live (data/season14.js) */
+...(window.S14_LIVE ? [
+{ id:"s14-draw-released", tag:"Draw", date:"2026-12-10",
+  title:"Season 14 draw revealed: Tokyo, Manchester and Las Vegas launch a global opening round",
+  summary:"All 153 games of the Season 14 Westpac Premiership are locked in, with the Bears back, a three-continent start, Magic Round at Suncorp and Monday Night Footy.",
+  image:"img/news/s14-draw-release.webp", poster:true,
+  body:[
+  "The wait is over. The full Season 14 Westpac Premiership draw is out: 18 rounds, 153 games and, with the **Perth Bears** back in the competition, nine games every round.",
+  "## A world tour to start",
+  "Season 14 opens a week early and a long way from home. The **Storm** and **Bulldogs** get things started at MUFG Stadium in Tokyo on Saturday at 7:30pm, before the **Roosters** and **Broncos** meet at Old Trafford in Manchester at 11:00pm.",
+  "On Sunday it's off to Allegiant Stadium in Las Vegas for a double-header. The **Cowboys** take on the **Sea Eagles** at 1:15pm, then the **Eels** and **Sharks** follow at 3:30pm.",
+  "## Round 1 comes home",
+  "The rest of Round 1 is played a week later. The **Raiders** host the **Knights** in Canberra on Thursday night, the **Dolphins** welcome the **Dragons** to Suncorp on Friday, and the **Warriors** open their season against the **Tigers** at Eden Park.",
+  "The round finishes with a big moment: the **Bears'** first game back, against the **Rabbitohs** at Optus Stadium on Sunday at 4:05pm.",
+  "## Rounds to circle",
+  "**Round 3** is Multicultural Round. **Round 6** is Anzac Round, with a Thursday triple-header: the Dragons and Bulldogs at Allianz Stadium at 4:00pm, the Warriors and Rabbitohs at Eden Park, then the Storm and Roosters at AAMI Park.",
+  "**Round 9** is Magic Round, with all 18 clubs heading to Suncorp Stadium. **Round 12** is Indigenous Round and includes an Adelaide Oval double-header: the Eels play the Raiders and the Cowboys meet the Bears. **Round 15** is Women in League Round.",
+  "The footy travels further afield too. The Dolphins take on the Eels at TIO Stadium in Darwin in **Round 7**, and the Panthers play the Dolphins at Carrington Park in Bathurst in **Round 14**.",
+  "## Monday Night Footy and a mid-season break",
+  "Monday nights are back twice: the **Eels** host the **Bulldogs** in **Round 8**, and the **Sea Eagles** play the **Storm** in **Round 14**, both at 7:35pm.",
+  "Every club also gets a week off after **Round 10**, so expect fresh legs for the run home.",
+  "## State of Origin",
+  "The Maroons host Game 1 at Adelaide Oval and Game 2 at Suncorp Stadium, before the Blues host the decider at Accor Stadium. All three games kick off at 8:05pm on Channel 9 and 9Now.",
+  "## Pre-Season Challenge",
+  "Before all that, the Pre-Season Challenge runs over three rounds. It finishes with a Dunedin double-header at Forsyth Barr Stadium: the Dolphins play the Tigers, and the Warriors take on the Panthers.",
+  "## Dig into the draw",
+  "See every game on the [Season 14 draw](#draw-14-1). Check your club's travel, turnarounds and strength of schedule in the [Draw Hub](#drawhub-14). Then have your say on how it all plays out with the new [Ladder Predictor](#predictor)."
+  ]}
+] : []),
+
 /* Match reports (only for games with a cover image): give the match id
    (from its match centre link) and the image. The headline, summary and
    story are written automatically from the result and the match stats. */
